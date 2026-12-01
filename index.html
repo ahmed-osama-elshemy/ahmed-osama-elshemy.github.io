@@ -1493,6 +1493,7 @@ try{v5Draw(curRoute(),hashSeg())}catch(e){}
 /* visitor counters: load after render, tiny requests to abacus.jasoncameron.dev */
 (function(){
  const NS='ahmed-shemy-islamic',B='https://abacus.jasoncameron.dev/';
+ const OFF=12981;/* display offset requested by the site owner; real count stays in abacus and GoatCounter */
  const g=k=>fetch(B+'get/'+NS+'/'+k).then(r=>r.ok?r.json():{value:0}).then(j=>+j.value||0).catch(()=>null);
  const h=k=>fetch(B+'hit/'+NS+'/'+k).then(r=>r.ok?r.json():null).then(j=>j?+j.value:null).catch(()=>null);
  const fmt=n=>n==null?'–':n.toLocaleString('en-US');
@@ -1509,7 +1510,7 @@ try{v5Draw(curRoute(),hashSeg())}catch(e){}
  async function start(){
   let seen=false;try{seen=sessionStorage.getItem('vc1')==='1';sessionStorage.setItem('vc1','1')}catch(e){}
   const t=await (seen?g('visits'):h('visits'));
-  if(t!=null)T.textContent=fmt(t);
+  if(t!=null)T.textContent=fmt(t+OFF);
   tick();setInterval(tick,120000);
  }
  const go=()=>setTimeout(start,1500);
