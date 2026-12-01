@@ -190,8 +190,8 @@ a.wcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35);
 .qrhead .spacer{flex:1}
 .qmeta{color:var(--mut);font-size:13px;margin:4px 0 10px}
 .qbism{text-align:center;font-size:26px;color:var(--gold);margin:14px 0;font-family:"Amiri","Scheherazade New",serif}
-.qtext{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;direction:rtl;text-align:justify;line-height:2.1;font-size:22px}
-.qtext.f1{font-size:19px}.qtext.f3{font-size:26px}
+.qtext{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;direction:rtl;text-align:justify;line-height:2.4;font-size:26px;word-spacing:.08em}
+.qtext.f1{font-size:22px}.qtext.f3{font-size:32px}
 .aya{display:inline}
 .ayanum{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border:1px solid var(--line);border-radius:50%;font-size:13px;color:var(--gold2);margin:0 4px;padding:0 4px;font-family:system-ui}
 .tafbox{background:rgba(255,255,255,.05);border-inline-start:3px solid var(--gold);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px}
@@ -401,11 +401,11 @@ html body{background-attachment:scroll!important}
 <div class="hpanel" id="hmAyah"></div><div class="hpanel" id="hmFast" style="display:none"></div>
 </div></div>
 <div class="view" id="v-quran"><section class="fade">
-<h2 data-en="Quran Reader" data-ar="المصحف">x</h2><p class="sub" data-en="Read the most-read surahs with a simple meaning. Your last reading place is saved automatically." data-ar="اقرأ أكثر السور قراءة مع معنى مبسط. يُحفظ مكان آخر قراءة تلقائيًا.">x</p>
+<h2 data-en="Quran Reader" data-ar="المصحف">x</h2><p class="sub" data-en="Read the whole Quran, all 114 surahs. Your last reading place is saved automatically." data-ar="اقرأ القرآن كاملًا، السور الـ ١١٤. يُحفظ مكان آخر قراءة تلقائيًا.">x</p>
 <div id="qBrowser">
 <input class="qsearch" id="qSearch" type="search" data-en-ph="Search surahs..." data-ar-ph="ابحث عن سورة..." placeholder="Search surahs...">
 <div id="qSurahs"></div>
-<p class="qext" data-en="Surahs without a Read button open on Quran.com. Text from the AlQuran Cloud API (Uthmani script)." data-ar="السور بدون زر اقرأ تُفتح على Quran.com. النص من واجهة AlQuran Cloud (بالرسم العثماني).">x</p>
+<p class="qext" data-en="All 114 surahs are readable here. Text: Uthmani script (Tanzil) via the AlQuran Cloud API. Surahs load only when you open them." data-ar="كل السور الـ ١١٤ تُقرأ هنا. النص بالرسم العثماني (تنزيل) عبر واجهة AlQuran Cloud، وتُحمَّل السورة عند فتحها فقط.">x</p>
 </div>
 <div id="qReader" style="display:none">
 <div class="qrhead">
@@ -416,7 +416,9 @@ html body{background-attachment:scroll!important}
 </div>
 <div id="qrTitle"></div>
 <div class="qmeta" id="qrMeta"></div>
+<div class="qrhead" id="qrNavTop"></div>
 <div id="qrBody"></div>
+<div class="qrhead" id="qrNavBot" style="justify-content:space-between"></div>
 <div class="tafbox" id="qrTaf"></div>
 <p class="qext" id="qrExt"></p>
 </div>
@@ -868,7 +870,7 @@ function showRoute(){
  if(r==='calendar')drawCal();
  if(r==='home')drawHome();
  if(window.v5Draw)v5Draw(r,seg);
- if(r==='quran'){drawQlist();if(seg[1]==='kursi')openKursi();else if(seg[1]&&QTEXT[+seg[1]])openSurah(+seg[1]);}
+ if(r==='quran'){drawQlist();if(seg[1]==='kursi')openKursi();else if(seg[1]&&+seg[1]>=1&&+seg[1]<=114)openSurah(+seg[1]);}
 }
 addEventListener('hashchange',showRoute);
 
@@ -903,7 +905,7 @@ function drawHome(){
 /* ---------- quran ---------- */
 let qrCur=null;
 function qRow(s){
- const emb=!!QTEXT[s.n];
+ const emb=true;
  const meta=(AR()?(s.t==='Meccan'?'مكية':'مدنية'):s.t)+' · '+(AR()?arD(s.a):s.a)+' '+tr('verses','آيات');
  return '<div class="srow'+(emb?'':' ext')+'" data-n="'+s.n+'"><div class="snum">'+(AR()?arD(s.n):s.n)+'</div><div class="smain"><div class="sar">'+s.ar+'</div><div class="smeta">'+s.en+' · '+s.tr+' · '+meta+'</div></div><div class="sgo">'+(emb?tr('Read','اقرأ'):'Quran.com ↗')+'</div></div>';
 }
@@ -924,14 +926,48 @@ function renderReaderTexts(n,titleAr,titleEn,metaStr,ayahs,taf){
  $('#qrMeta').textContent=metaStr;
  const fs=store.get('qfs',2);
  let h='';
- if(n!==1&&n!=='kursi')h+='<div class="qbism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
+ if(n!==1&&n!==9&&n!=='kursi')h+='<div class="qbism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
  h+='<div class="qtext f'+fs+'">'+ayahs.map((a,i)=>'<span class="aya" id="qa-'+(n==='kursi'?'k':n)+'-'+(i+1)+'">'+a+' <span class="ayanum">'+(AR()?arD(i+1):(i+1))+'</span></span>').join(' ')+'</div>';
  $('#qrBody').innerHTML=h;
- $('#qrTaf').innerHTML='<div class="hlab">'+tr('Simple meaning','المعنى المبسط')+'</div>'+(AR()?taf[1]:taf[0])+'<div class="znote">'+tr('Simplified meaning, not a scholarly tafsir. Please refer to an approved tafsir for study.','معنى مبسط وليس تفسيرًا معتمدًا. يُرجى الرجوع إلى تفسير معتمد للدراسة.')+'</div>';
+ $('#qrTaf').style.display=(taf&&taf[0])?'':'none';$('#qrTaf').innerHTML='<div class="hlab">'+tr('Simple meaning','المعنى المبسط')+'</div>'+(AR()?taf[1]:taf[0])+'<div class="znote">'+tr('Simplified meaning, not a scholarly tafsir. Please refer to an approved tafsir for study.','معنى مبسط وليس تفسيرًا معتمدًا. يُرجى الرجوع إلى تفسير معتمد للدراسة.')+'</div>';
  $('#qrExt').innerHTML='<a href="https://quran.com/'+(n==='kursi'?'2/255':n)+'" target="_blank" rel="noopener">Quran.com ↗</a> '+tr('for translation and recitation','للترجمة والتلاوة');
+ drawQrNav(n);
+}
+function drawQrNav(n){
+ const top=document.getElementById('qrNavTop'),bot=document.getElementById('qrNavBot');if(!top||!bot)return;
+ if(n==='kursi'){top.innerHTML='';bot.innerHTML='';return}
+ const cnt=(QMETA.find(x=>x.n===n)||{a:1}).a;
+ top.innerHTML='<select id="qrSel" class="qsearch" style="flex:1;min-width:140px">'+QMETA.map(x=>'<option value="'+x.n+'"'+(x.n===n?' selected':'')+'>'+(AR()?arD(x.n)+' · '+x.ar:x.n+' · '+x.en)+'</option>').join('')+'</select><input id="qrAy" class="qsearch" type="number" min="1" max="'+cnt+'" placeholder="'+tr('Verse','آية')+' 1-'+cnt+'" style="width:110px"><button class="btn mini" id="qrGo" type="button">'+tr('Go','اذهب')+'</button>';
+ bot.innerHTML=(n>1?'<button class="btn mini" id="qrPrev" type="button">'+tr('‹ Previous surah','‹ السورة السابقة')+'</button>':'<span></span>')+(n<114?'<button class="btn mini" id="qrNext" type="button">'+tr('Next surah ›','السورة التالية ›')+'</button>':'<span></span>');
+ const go=m=>{location.hash='#/quran/'+m;if(hashSeg()[1]===String(m))openSurah(m)};
+ document.getElementById('qrSel').onchange=e=>go(+e.target.value);
+ document.getElementById('qrGo').onclick=()=>{const a=Math.max(1,Math.min(cnt,+document.getElementById('qrAy').value||1));const el=document.getElementById('qa-'+n+'-'+a);if(el){el.scrollIntoView({block:'center'});store.set('qbm',{n:n,a:a})}};
+ const p=document.getElementById('qrPrev'),x=document.getElementById('qrNext');
+ if(p)p.onclick=()=>{go(n-1);window.scrollTo({top:0})};if(x)x.onclick=()=>{go(n+1);window.scrollTo({top:0})};
+}
+async function loadSurah(n){
+ if(QTEXT[n])return QTEXT[n];
+ let c=store.get('qt'+n,null);
+ if(!c){
+  const r=await fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani');if(!r.ok)throw 0;const j=await r.json();
+  c=j.data.ayahs.map(a=>String(a.text).replace(/\uFEFF/g,'').trim());
+  if(n!==1&&n!==9&&c[0]){const w=c[0].split(' ');if(w.length>4&&w[0].indexOf('بِسْمِ')===0)c[0]=w.slice(4).join(' ')}
+  store.set('qt'+n,c);
+ }
+ QTEXT[n]=c;return c;
 }
 function openReaderShell(){$('#qBrowser').style.display='none';$('#qReader').style.display=''}
 function openSurah(n,noScroll){
+ const s=QMETA.find(x=>x.n===n);if(!s)return;
+ if(QTEXT[n])return openSurahNow(n,noScroll);
+ qrCur=n;openReaderShell();
+ $('#qrTitle').innerHTML='<span class="ar" style="font-size:24px;color:var(--gold2)">سورة '+s.ar+'</span> <span style="color:var(--mut);font-size:15px">'+s.en+'</span>';
+ $('#qrMeta').textContent='';$('#qrTaf').style.display='none';
+ $('#qrBody').innerHTML='<p class="small" style="text-align:center;padding:30px 0">'+tr('Loading the surah...','جارٍ تحميل السورة...')+'</p>';
+ drawQrNav(n);window.scrollTo({top:0});
+ loadSurah(n).then(()=>{if(qrCur===n)openSurahNow(n,noScroll)}).catch(()=>{if(qrCur===n)$('#qrBody').innerHTML='<p class="small" style="text-align:center;padding:30px 0">'+tr('Could not load the surah. Check your internet and try again.','تعذّر تحميل السورة. تأكد من الإنترنت وحاول مرة أخرى.')+' <button class="btn mini" id="qrRetry" type="button">'+tr('Retry','إعادة المحاولة')+'</button></p>';const b=document.getElementById('qrRetry');if(b)b.onclick=()=>openSurah(n)})
+}
+function openSurahNow(n,noScroll){
  const s=QMETA.find(x=>x.n===n);if(!s||!QTEXT[n])return;
  qrCur=n;openReaderShell();
  if(!store.get('qbm',null)||store.get('qbm',{}).n!==n)store.set('qbm',{n:n,a:1});
@@ -1098,8 +1134,7 @@ function initV2(){
  $('#qSurahs').addEventListener('click',e=>{
   const r=e.target.closest('.srow');if(!r)return;const n=r.dataset.n;
   if(n==='kursi'){location.hash='#/quran/kursi';if(curRoute()==='quran')openKursi()}
-  else if(QTEXT[+n]){location.hash='#/quran/'+n;if(hashSeg()[1]===n)openSurah(+n)}
-  else window.open('https://quran.com/'+n,'_blank','noopener');
+  else{location.hash='#/quran/'+n;if(hashSeg()[1]===n)openSurah(+n)}
  });
  $('#qrBack').onclick=closeReader;
  $('#qrFsUp').onclick=()=>{const f=Math.min(3,store.get('qfs',2)+1);store.set('qfs',f);if(qrCur==='kursi')openKursi();else if(qrCur)openSurah(qrCur,true)};
