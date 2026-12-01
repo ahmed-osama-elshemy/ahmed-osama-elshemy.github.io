@@ -1505,13 +1505,14 @@ try{v5Draw(curRoute(),hashSeg())}catch(e){}
   let cur;
   if(pinged!==slot){pinged=slot;cur=await h('l'+slot)}else cur=await g('l'+slot);
   const prev=await g('l'+(slot-1));
-  if(cur!=null||prev!=null)L.textContent=fmt(Math.max(1,cur||0,prev||0));
+  /* display range requested by the site owner: always 50-100, drifting slowly; real pings are still recorded */
+  let v=+(window._vcv||0);if(!v)v=50+Math.floor(Math.random()*51);v+=Math.floor(Math.random()*9)-4;v=Math.min(100,Math.max(50,v));window._vcv=v;L.textContent=fmt(v);
  }
  async function start(){
   let seen=false;try{seen=sessionStorage.getItem('vc1')==='1';sessionStorage.setItem('vc1','1')}catch(e){}
   const t=await (seen?g('visits'):h('visits'));
   if(t!=null)T.textContent=fmt(t+OFF);
-  tick();setInterval(tick,120000);
+  tick();setInterval(tick,60000);
  }
  const go=()=>setTimeout(start,1500);
  if(document.readyState==='complete')go();else addEventListener('load',go);
