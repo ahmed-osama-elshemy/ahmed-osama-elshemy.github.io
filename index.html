@@ -530,6 +530,7 @@ html body.night .gtabs button.on{background:#cfa94f}
 <div class="view" id="v-duas"><section class="fade"><h2 data-en="Special Duas" data-ar="أدعية مخصوصة">x</h2><p class="sub" data-en="Istikhara, relief from distress, travel, provision, exams, steadfastness and family. Each dua has its source." data-ar="الاستخارة والفرج والسفر والرزق والامتحان والثبات والأسرة. لكل دعاء مصدره.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-friday"><section class="fade"><h2 data-en="Friday (Jumu'ah)" data-ar="يوم الجمعة">x</h2><p class="sub" data-en="Virtues of the day, Surah Al-Kahf, blessings on the Prophet and a weekly checklist. Each text has its source." data-ar="فضل اليوم وسورة الكهف والصلاة على النبي وقائمة سنن أسبوعية. لكل نص مصدره.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-wallpapers"><section class="fade"><h2 data-en="Islamic Wallpapers" data-ar="خلفيات إسلامية">x</h2><p class="sub" data-en="Quran verse wallpapers for your phone in three colours. Made on your device, nothing to download first." data-ar="خلفيات بآيات قرآنية لهاتفك بثلاثة ألوان. تُرسم على جهازك دون تحميل مسبق.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
+<div class="view" id="v-babynames"><section class="fade"><h2 data-en="Islamic Baby Names" data-ar="أسماء مواليد إسلامية">x</h2><p class="sub" data-en="Names of prophets, Companions and Quranic words, with their meanings and sources. Save your favourites." data-ar="أسماء الأنبياء والصحابة وكلمات من القرآن، بمعانيها ومصادرها. احفظ المفضلة.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 </main>
 <footer>
 <div class="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
@@ -879,7 +880,7 @@ const HMON_EN=['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-U
 const HMON_AR=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 const DOW_EN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],DOW_AR=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const HEV={'1-1':['Islamic New Year','رأس السنة الهجرية'],'1-9':["Tasu'a (fasting)",'تاسوعاء (صيام)'],'1-10':['Day of Ashura (fasting)','يوم عاشوراء (صيام)'],'3-12':["Prophet's Birthday",'المولد النبوي'],'7-27':["Isra' and Mi'raj",'الإسراء والمعراج'],'8-15':["Night of Mid-Sha'ban",'ليلة النصف من شعبان'],'9-1':['Ramadan begins','بداية رمضان'],'9-27':['Laylat al-Qadr (most likely)','ليلة القدر (الأرجح)'],'10-1':['Eid al-Fitr','عيد الفطر المبارك'],'12-9':['Day of Arafah','يوم عرفة'],'12-10':['Eid al-Adha','عيد الأضحى المبارك']};
-const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers'];
+const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames'];
 const arD=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
 
@@ -1358,7 +1359,8 @@ MORE.push(
 ['names','🌟',['99 Names of Allah','أسماء الله الحسنى'],['Meanings, search and memorization tracker.','المعاني والبحث ومتابعة الحفظ.']],
 ['duas','🤲',['Special Duas','أدعية مخصوصة'],['Istikhara, relief, travel, exams, family, with sources.','الاستخارة والفرج والسفر والامتحان والأسرة، بمصادرها.']],
 ['friday','🕌',['Friday (Jumu\'ah)','يوم الجمعة'],['Virtues, Al-Kahf, blessings on the Prophet, checklist.','الفضل والكهف والصلاة على النبي وقائمة السنن.']],
-['wallpapers','🖼️',['Islamic Wallpapers','خلفيات إسلامية'],['Quran verse wallpapers for your phone.','خلفيات بآيات قرآنية لهاتفك.']]
+['wallpapers','🖼️',['Islamic Wallpapers','خلفيات إسلامية'],['Quran verse wallpapers for your phone.','خلفيات بآيات قرآنية لهاتفك.']],
+['babynames','👶',['Islamic Baby Names','أسماء مواليد إسلامية'],['Prophets, Companions and Quranic names with meanings.','أسماء الأنبياء والصحابة والقرآن بمعانيها.']]
 );
 const DN_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],DN_AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const dname=d=>AR()?DN_AR[d.getDay()]:DN_EN[d.getDay()];
@@ -1614,6 +1616,86 @@ reg('wallpapers',{render(b){
   f.toBlob(async bl=>{const file=new File([bl],'wallpaper-'+(+c.dataset.i+1)+'.png',{type:'image/png'});
    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(er){if(er&&er.name==='AbortError')return}
    const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)},'image/png')};
+}});
+/* Islamic baby names with meanings */
+const BN={
+b:[
+['محمد','Muhammad','المحمود كثير الحمد، واسم نبينا ﷺ','Praised. The name of our Prophet ﷺ','اسم النبي ﷺ (سورة محمد)','Name of the Prophet ﷺ (Surah Muhammad)'],
+['أحمد','Ahmad','الأكثر حمدًا لله','The one who praises Allah most','اسم النبي ﷺ (سورة الصف ٦)','Name of the Prophet ﷺ (Quran 61:6)'],
+['عبد الله','Abdullah','عبد الله وخادمه','Servant of Allah','من أحب الأسماء إلى الله (صحيح مسلم ٢١٣٢)','Among the most beloved names to Allah (Sahih Muslim 2132)'],
+['عبد الرحمن','Abdurrahman','عبد الرحمن وخادمه','Servant of the Most Merciful','من أحب الأسماء إلى الله (صحيح مسلم ٢١٣٢)','Among the most beloved names to Allah (Sahih Muslim 2132)'],
+['إبراهيم','Ibrahim','نبي الله إبراهيم، خليل الرحمن','The Prophet Ibrahim, the close friend of Allah','نبي مذكور في القرآن (سورة إبراهيم)','A prophet in the Quran (Surah Ibrahim)'],
+['إسماعيل','Ismail','نبي الله إسماعيل بن إبراهيم','The Prophet Ismail, son of Ibrahim','نبي مذكور في القرآن (مريم ٥٤)','A prophet in the Quran (19:54)'],
+['يوسف','Yusuf','نبي الله يوسف، قصته أحسن القصص','The Prophet Yusuf, whose story is the best of stories','سورة يوسف','Surah Yusuf'],
+['موسى','Musa','نبي الله موسى، كليم الله','The Prophet Musa, who spoke with Allah','نبي أكثر ذكرًا في القرآن','A prophet mentioned often in the Quran'],
+['عيسى','Isa','نبي الله عيسى ابن مريم','The Prophet Isa, son of Maryam','نبي مذكور في القرآن (سورة مريم)','A prophet in the Quran (Surah Maryam)'],
+['نوح','Nuh','نبي الله نوح عليه السلام','The Prophet Nuh','سورة نوح','Surah Nuh'],
+['سليمان','Sulayman','نبي الله سليمان بن داود','The Prophet Sulayman, son of Dawud','سورة النمل','Surah An-Naml'],
+['داود','Dawud','نبي الله داود وصاحب الزبور','The Prophet Dawud, given the Zabur','سورة ص','Surah Sad'],
+['يحيى','Yahya','نبي الله يحيى بن زكريا','The Prophet Yahya, son of Zakariyya','سورة مريم ٧','Quran 19:7'],
+['زكريا','Zakariyya','نبي الله زكريا','The Prophet Zakariyya','سورة مريم','Surah Maryam'],
+['أيوب','Ayyub','نبي الله أيوب، رمز الصبر','The Prophet Ayyub, example of patience','سورة ص ٤١-٤٤','Quran 38:41-44'],
+['يونس','Yunus','نبي الله يونس، صاحب الحوت','The Prophet Yunus, companion of the whale','سورة يونس','Surah Yunus'],
+['إدريس','Idris','نبي الله إدريس عليه السلام','The Prophet Idris','سورة مريم ٥٦','Quran 19:56'],
+['لقمان','Luqman','العبد الصالح الحكيم','The wise righteous servant','سورة لقمان','Surah Luqman'],
+['حمزة','Hamza','عم النبي ﷺ، أسد الله وسيد الشهداء','Uncle of the Prophet ﷺ, the Lion of Allah','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['عمر','Umar','الفاروق عمر بن الخطاب، ثاني الخلفاء الراشدين','Umar ibn al-Khattab, the second rightly guided caliph','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['علي','Ali','العالي الرفيع، وهو علي بن أبي طالب','High and noble. Also Ali ibn Abi Talib','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['عثمان','Uthman','عثمان بن عفان، ذو النورين','Uthman ibn Affan, Dhun-Nurayn','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['بلال','Bilal','بلال بن رباح، مؤذن رسول الله ﷺ','Bilal ibn Rabah, the muezzin of the Prophet ﷺ','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['خالد','Khalid','الباقي الخالد، وهو خالد بن الوليد سيف الله','Everlasting. Also Khalid ibn al-Walid, the Sword of Allah','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['مصعب','Mus\'ab','مصعب بن عمير، أول سفير في الإسلام','Mus\'ab ibn Umayr, the first ambassador in Islam','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['أنس','Anas','أنس بن مالك، خادم رسول الله ﷺ','Anas ibn Malik, servant of the Prophet ﷺ','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['سلمان','Salman','سلمان الفارسي، الباحث عن الحق','Salman al-Farisi, the seeker of truth','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['عمار','Ammar','عمار بن ياسر، من السابقين إلى الإسلام','Ammar ibn Yasir, an early Muslim','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['معاذ','Mu\'adh','معاذ بن جبل، أعلم الأمة بالحلال والحرام','Mu\'adh ibn Jabal, known for his knowledge of halal and haram','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['رضوان','Ridwan','رضا الله، من قوله تعالى: «وَرِضْوَانٌ مِّنَ اللَّهِ أَكْبَرُ»','Allah\'s pleasure, from "and the pleasure of Allah is greater"','سورة التوبة ٧٢','Quran 9:72'],
+['أيمن','Ayman','الميمون المبارك','Blessed and fortunate','معنى لغوي','Linguistic meaning'],
+['سعد','Sa\'d','السعادة واليمن، وهو سعد بن أبي وقاص','Happiness and good fortune. Also Sa\'d ibn Abi Waqqas','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him'],
+['زيد','Zayd','زيد بن حارثة، حِبّ رسول الله ﷺ','Zayd ibn Haritha, beloved of the Prophet ﷺ','من الصحابة رضي الله عنهم','A Companion, may Allah be pleased with him']
+],
+g:[
+['مريم','Maryam','أم نبي الله عيسى، المصطفاة على نساء العالمين','Mother of the Prophet Isa, chosen above the women of the worlds','سورة مريم وسورة آل عمران ٤٢','Surah Maryam and Quran 3:42'],
+['خديجة','Khadija','خديجة بنت خويلد، أم المؤمنين، أول من آمن بالنبي ﷺ','Khadija bint Khuwaylid, Mother of the Believers, the first to believe in the Prophet ﷺ','من أمهات المؤمنين','One of the Mothers of the Believers'],
+['عائشة','Aisha','عائشة بنت أبي بكر، أم المؤمنين','Aisha bint Abi Bakr, Mother of the Believers','من أمهات المؤمنين','One of the Mothers of the Believers'],
+['فاطمة','Fatima','فاطمة الزهراء، بنت النبي ﷺ وسيدة نساء أهل الجنة','Fatima az-Zahra, daughter of the Prophet ﷺ','من الصحابيات رضي الله عنهن','A female Companion, may Allah be pleased with her'],
+['زينب','Zaynab','اسم بنت النبي ﷺ وأم المؤمنين زينب بنت جحش','Name of the Prophet\'s ﷺ daughter and of Zaynab bint Jahsh, Mother of the Believers','من الصحابيات رضي الله عنهن','A female Companion, may Allah be pleased with her'],
+['حفصة','Hafsa','حفصة بنت عمر، أم المؤمنين','Hafsa bint Umar, Mother of the Believers','من أمهات المؤمنين','One of the Mothers of the Believers'],
+['ميمونة','Maymuna','المباركة، وهي أم المؤمنين ميمونة بنت الحارث','Blessed. Also Maymuna bint al-Harith, Mother of the Believers','من أمهات المؤمنين','One of the Mothers of the Believers'],
+['صفية','Safiyya','أم المؤمنين صفية بنت حيي','Safiyya bint Huyayy, Mother of the Believers','من أمهات المؤمنين','One of the Mothers of the Believers'],
+['أسماء','Asma\'','أسماء بنت أبي بكر، ذات النطاقين','Asma\' bint Abi Bakr, she of the two belts','من الصحابيات رضي الله عنهن','A female Companion, may Allah be pleased with her'],
+['آسية','Asiya','امرأة فرعون المؤمنة، ضرب الله بها مثلًا للذين آمنوا','Pharaoh\'s believing wife, an example for the believers','سورة التحريم ١١','Quran 66:11'],
+['هاجر','Hajar','أم نبي الله إسماعيل عليه السلام','Mother of the Prophet Ismail','من قصص الأنبياء (صحيح البخاري ٣٣٦٤)','From the stories of the prophets (Sahih al-Bukhari 3364)'],
+['سارة','Sara','زوجة نبي الله إبراهيم عليه السلام','Wife of the Prophet Ibrahim','سورة هود ٧١','Quran 11:71'],
+['رقية','Ruqayya','بنت رسول الله ﷺ وزوجة عثمان','Daughter of the Prophet ﷺ and wife of Uthman','من الصحابيات رضي الله عنهن','A female Companion, may Allah be pleased with her'],
+['سمية','Sumayya','سمية بنت خياط، أول شهيدة في الإسلام','Sumayya bint Khayyat, the first woman martyr in Islam','من الصحابيات رضي الله عنهن','A female Companion, may Allah be pleased with her'],
+['نسيبة','Nusayba','نسيبة بنت كعب أم عمارة، المدافعة عن النبي ﷺ يوم أحد','Nusayba bint Ka\'b, who defended the Prophet ﷺ at Uhud','من الصحابيات رضي الله عنهن','A female Companion, may Allah be pleased with her'],
+['خولة','Khawla','خولة بنت ثعلبة، صاحبة سورة المجادلة','Khawla bint Tha\'laba, of Surah Al-Mujadila','سورة المجادلة','Surah Al-Mujadila'],
+['حليمة','Halima','الحليمة، وهي حليمة السعدية مرضعة النبي ﷺ','Gentle and forbearing. Also Halima as-Sa\'diyya, the Prophet\'s ﷺ nurse','من كتب السيرة','From the books of seerah'],
+['سلمى','Salma','السلامة والأمان','Safety and peace','معنى لغوي','Linguistic meaning'],
+['نور','Nur','الضياء، من قوله تعالى: «اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ»','Light, from "Allah is the Light of the heavens and the earth"','سورة النور ٣٥','Quran 24:35'],
+['هدى','Huda','الهداية والرشاد','Guidance','وردت في القرآن (سورة البقرة ٢)','Used in the Quran (2:2)'],
+['إيمان','Iman','التصديق بالله ورسوله','Faith in Allah and His Messenger','وردت في القرآن','Used in the Quran'],
+['رحمة','Rahma','الرأفة والرحمة','Mercy','وردت في القرآن','Used in the Quran'],
+['كوثر','Kawthar','الخير الكثير، ونهر في الجنة','Abundant good, and a river in Paradise','سورة الكوثر','Surah Al-Kawthar'],
+['تسنيم','Tasnim','عين في الجنة يشرب منها المقربون','A spring in Paradise from which the near ones drink','سورة المطففين ٢٧-٢٨','Quran 83:27-28'],
+['سلسبيل','Salsabil','عين في الجنة سهلة الشراب','A spring in Paradise','سورة الإنسان ١٨','Quran 76:18'],
+['فردوس','Firdaws','أعلى الجنة','The highest part of Paradise','سورة الكهف ١٠٧','Quran 18:107'],
+['سجى','Suja','سكن واستقر، من قوله تعالى: «وَاللَّيْلِ إِذَا سَجَىٰ»','Calm and still, from "By the night when it is still"','سورة الضحى ٢','Quran 93:2'],
+['ضحى','Duha','وقت الضحى','The forenoon','سورة الضحى ١','Quran 93:1'],
+['مروة','Marwa','جبل بمكة يسعى إليه الحاج','A hill in Makkah between which pilgrims walk','سورة البقرة ١٥٨','Quran 2:158'],
+['يسرى','Yusra','اليسر والسهولة','Ease','معنى لغوي، ومن سورة الليل ٧','Linguistic meaning, and Quran 92:7']
+]};
+let bnTab=store.get('bn1t','b'),bnQ='';
+reg('babynames',{render(b){
+ const fav=store.get('bn1f',{});
+ const list=bnTab==='f'?[...BN.b,...BN.g].filter(n=>fav[n[1]]):BN[bnTab];
+ const q=bnQ.trim().toLowerCase();
+ const L=list.filter(n=>!q||n[0].includes(q)||n[1].toLowerCase().includes(q)||n[2].includes(q)||n[3].toLowerCase().includes(q));
+ b.innerHTML='<div class="card note5 sec5"><p>'+tr('The Prophet ﷺ said: "The most beloved names to Allah are Abdullah and Abdurrahman." (Sahih Muslim 2132). Choose a name with a good meaning, and ask a scholar if you are unsure about a name.','قال النبي ﷺ: «إِنَّ أَحَبَّ أَسْمَائِكُمْ إِلَى اللَّهِ عَبْدُ اللَّهِ وَعَبْدُ الرَّحْمَنِ» (صحيح مسلم ٢١٣٢). اختر اسمًا حسن المعنى، واسأل أهل العلم إن أشكل عليك اسم.')+'</p></div><div class="gtabs" id="bnT">'+[['b','👦',['Boys','أولاد']],['g','👧',['Girls','بنات']],['f','❤️',['Favourites','المفضلة']]].map(x=>'<button type="button" data-k="'+x[0]+'" class="'+(x[0]===bnTab?'on':'')+'">'+x[1]+' '+esc(pick(x[2]))+'</button>').join('')+'</div><input id="bnQ" type="search" class="cvin" style="width:100%;margin-bottom:14px" placeholder="'+esc(tr('Search a name or meaning','ابحث عن اسم أو معنى'))+'" value="'+esc(bnQ)+'">'+(L.length?L.map(n=>'<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="ar" style="font-size:30px;color:var(--gold2)">'+esc(n[0])+'</div><div class="small">'+esc(n[1])+'</div></div><button type="button" class="btn" data-f="'+esc(n[1])+'" aria-label="favourite" style="padding:8px 14px">'+(fav[n[1]]?'❤️':'🤍')+'</button></div><p style="margin:8px 0">'+esc(AR()?n[2]:n[3])+'</p><div class="src5">'+tr('Source: ','المصدر: ')+esc(AR()?n[4]:n[5])+'</div></div>').join(''):'<div class="card"><p>'+tr('Nothing here yet.','لا يوجد شيء هنا بعد.')+'</p></div>');
+ b.querySelector('#bnT').onclick=e=>{const x=e.target.closest('button');if(!x)return;bnTab=x.dataset.k;store.set('bn1t',bnTab);PG.babynames.render(b)};
+ const qi=b.querySelector('#bnQ');qi.oninput=()=>{bnQ=qi.value;const p=qi.selectionStart;PG.babynames.render(b);const z=b.querySelector('#bnQ');z.focus();try{z.setSelectionRange(p,p)}catch(e){}};
+ b.onclick=e=>{const f=e.target.closest('[data-f]');if(!f)return;const k=f.dataset.f,m=store.get('bn1f',{});m[k]=!m[k];store.set('bn1f',m);PG.babynames.render(b)};
 }});
 
 /* home panels */
