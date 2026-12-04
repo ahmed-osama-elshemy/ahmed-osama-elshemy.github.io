@@ -540,6 +540,7 @@ html body.night .gtabs button.on{background:#cfa94f}
 <div class="view" id="v-wallpapers"><section class="fade"><h2 data-en="Islamic Wallpapers" data-ar="خلفيات إسلامية">x</h2><p class="sub" data-en="Quran verse wallpapers for your phone in three colours. Made on your device, nothing to download first." data-ar="خلفيات بآيات قرآنية لهاتفك بثلاثة ألوان. تُرسم على جهازك دون تحميل مسبق.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-babynames"><section class="fade"><h2 data-en="Islamic Baby Names" data-ar="أسماء مواليد إسلامية">x</h2><p class="sub" data-en="Names of prophets, Companions and Quranic words, with their meanings and sources. Save your favourites." data-ar="أسماء الأنبياء والصحابة وكلمات من القرآن، بمعانيها ومصادرها. احفظ المفضلة.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-hifz"><section class="fade"><h2 data-en="Quran Memorization" data-ar="حفظ القرآن">x</h2><p class="sub" data-en="Pick a surah, recite it aloud, and each correct word appears on screen." data-ar="اختر السورة واقرأها بصوت عالٍ، وكل كلمة صحيحة تظهر على الشاشة.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
+<div class="view" id="v-salahtracker"><section class="fade"><h2 data-en="Prayer Tracker" data-ar="متتبع الصلوات">x</h2><p class="sub" data-en="Log the five daily prayers and keep your streak." data-ar="سجّل الصلوات الخمس اليومية وحافظ على سلسلتك.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 </main>
 <footer>
 <div class="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
@@ -889,7 +890,7 @@ const HMON_EN=['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-U
 const HMON_AR=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 const DOW_EN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],DOW_AR=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const HEV={'1-1':['Islamic New Year','رأس السنة الهجرية'],'1-9':["Tasu'a (fasting)",'تاسوعاء (صيام)'],'1-10':['Day of Ashura (fasting)','يوم عاشوراء (صيام)'],'3-12':["Prophet's Birthday",'المولد النبوي'],'7-27':["Isra' and Mi'raj",'الإسراء والمعراج'],'8-15':["Night of Mid-Sha'ban",'ليلة النصف من شعبان'],'9-1':['Ramadan begins','بداية رمضان'],'9-27':['Laylat al-Qadr (most likely)','ليلة القدر (الأرجح)'],'10-1':['Eid al-Fitr','عيد الفطر المبارك'],'12-9':['Day of Arafah','يوم عرفة'],'12-10':['Eid al-Adha','عيد الأضحى المبارك']};
-const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz'];
+const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz','salahtracker'];
 const arD=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
 
@@ -1370,7 +1371,8 @@ MORE.push(
 ['friday','🕌',['Friday (Jumu\'ah)','يوم الجمعة'],['Virtues, Al-Kahf, blessings on the Prophet, checklist.','الفضل والكهف والصلاة على النبي وقائمة السنن.']],
 ['wallpapers','🖼️',['Islamic Wallpapers','خلفيات إسلامية'],['Quran verse wallpapers for your phone.','خلفيات بآيات قرآنية لهاتفك.']],
 ['babynames','👶',['Islamic Baby Names','أسماء مواليد إسلامية'],['Prophets, Companions and Quranic names with meanings.','أسماء الأنبياء والصحابة والقرآن بمعانيها.']],
-['hifz','🎙️',['Quran Memorization','حفظ القرآن'],['Recite aloud; correct words appear as you say them.','اقرأ بصوت عالٍ؛ الكلمات الصحيحة تظهر أولًا بأول.']]
+['hifz','🎙️',['Quran Memorization','حفظ القرآن'],['Recite aloud; correct words appear as you say them.','اقرأ بصوت عالٍ؛ الكلمات الصحيحة تظهر أولًا بأول.']],
+['salahtracker','✅',['Prayer Tracker','متتبع الصلوات'],['Log the five prayers and keep your streak.','سجّل الصلوات الخمس وحافظ على سلسلتك.']]
 );
 const DN_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],DN_AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const dname=d=>AR()?DN_AR[d.getDay()]:DN_EN[d.getDay()];
@@ -1820,6 +1822,42 @@ reg('hifz',{render(b){
  const mic=b.querySelector('#hzMic');if(mic)mic.onclick=()=>{if(hzOn){hStopRec();hzDone=true}PG.hifz.render(b);if(!hzOn&&!hzDone)hStartRec(b)};
  const fin=b.querySelector('#hzFin');if(fin)fin.onclick=()=>{hzDone=true;PG.hifz.render(b)};
  if(effMode==='self')b.querySelectorAll('[data-w]').forEach(sp=>sp.onclick=()=>{const i=+sp.dataset.w;if(!hzWords[i].s){hzWords[i].s=true;if(hzWords.every(x=>x.s))hzDone=true;PG.hifz.render(b)}});
+}});
+
+/* ---- prayer tracker ---- */
+const ST_P=[['fajr','Fajr','الفجر'],['dhuhr','Dhuhr','الظهر'],['asr','Asr','العصر'],['maghrib','Maghrib','المغرب'],['isha','Isha','العشاء']];
+const ST_S=[['○','Not logged','لم تُسجَّل'],['✓','Prayed','صليت'],['🕌','In congregation','في جماعة'],['⏰','Qada','قضاء']];
+let stOff=0;
+function stKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function stDone(r){return ST_P.every(p=>r[p[0]]===1||r[p[0]]===2)}
+function stStreak(all){let s=0;const d=new Date();
+ for(let i=0;i<400;i++){const r=all[stKey(d)]||{};
+  if(stDone(r))s++;else if(i>0)break;
+  d.setDate(d.getDate()-1)}
+ return s}
+reg('salahtracker',{render(b){
+ const all=store.get('st1',{});
+ const d=new Date();d.setDate(d.getDate()-stOff);d.setHours(12,0,0,0);
+ const k=stKey(d),r=all[k]||{};
+ const doneN=ST_P.filter(p=>r[p[0]]===1||r[p[0]]===2).length;
+ const streak=stStreak(all);
+ let h='<div class="card note5 sec5"><p>'+tr('The Prophet ﷺ said: "The first deed a servant will be asked about on the Day of Judgment is his prayer." (An-Nasa\'i 397, authenticated by Al-Albani). Logging helps you stay consistent.','قال النبي ﷺ: «أول ما يحاسب به العبد يوم القيامة من عمله صلاته» (النسائي ٣٩٧، صححه الألباني). التسجيل يعينك على المداومة.')+'</p></div>';
+ h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px"><button type="button" class="btn" id="stPrev">'+tr('Previous day','اليوم السابق')+'</button><div style="text-align:center"><b>'+esc(dname(d))+'</b><div class="small">'+esc(gdate(d))+'</div></div><button type="button" class="btn" id="stNext"'+(stOff===0?' disabled style="opacity:.4"':'')+'>'+tr('Next day','اليوم التالي')+'</button></div>';
+ h+=ST_P.map(p=>{const v=r[p[0]]||0;const s=ST_S[v];return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><div class="ar" style="font-size:22px;color:var(--gold2)">'+esc(AR()?p[2]:p[1])+'</div><button type="button" class="btn" data-p="'+p[0]+'" style="min-width:130px">'+s[0]+' '+esc(pick([s[1],s[2]]))+'</button></div>'}).join('');
+ h+='<div class="card sec5"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+tr('Today','اليوم')+'</b><span>'+nd(doneN)+'/٥'.replace('٥',AR()?'٥':'5')+'</span></div><div style="height:8px;background:var(--line,rgba(255,255,255,.12));border-radius:99px;margin:10px 0"><div style="height:8px;border-radius:99px;background:var(--gold);width:'+(doneN*20)+'%"></div></div><div class="small">🔥 '+tr('Streak: ','السلسلة: ')+nd(streak)+' '+tr('day(s) with all five on time or in congregation','يوم بالصلوات الخمس كاملة')+'</div></div>';
+ h+='<div class="card"><div class="hlab" style="color:var(--gold);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">'+tr('Last 7 days','آخر ٧ أيام')+'</div><div style="display:flex;gap:6px">';
+ for(let i=6;i>=0;i--){const dd=new Date();dd.setDate(dd.getDate()-i);dd.setHours(12,0,0,0);const rr=all[stKey(dd)]||{};const n=ST_P.filter(p=>rr[p[0]]===1||rr[p[0]]===2).length;
+  h+='<div style="flex:1;text-align:center;padding:8px 2px;border-radius:10px;background:rgba(255,255,255,.05)"><div class="small">'+esc((AR()?DN_AR:DN_EN)[dd.getDay()]).slice(0,AR()?6:3)+'</div><b style="color:'+(n===5?'var(--gold)':'inherit')+'">'+nd(n)+'/٥'.replace('٥',AR()?'٥':'5')+'</b></div>'}
+ h+='</div></div>';
+ h+='<p class="src5">'+tr('Only days with all five prayers logged as prayed or in congregation count toward the streak. Your log stays on this device.','تُحتسب السلسلة من الأيام المسجلة فيها الصلوات الخمس صلاة أو جماعة فقط. سجلك محفوظ على جهازك فقط.')+'</p>';
+ b.innerHTML=h;
+ b.querySelector('#stPrev').onclick=()=>{stOff=Math.min(60,stOff+1);PG.salahtracker.render(b)};
+ const nx=b.querySelector('#stNext');if(nx)nx.onclick=()=>{stOff=Math.max(0,stOff-1);PG.salahtracker.render(b)};
+ b.querySelectorAll('[data-p]').forEach(btn=>btn.onclick=()=>{
+  const p=btn.dataset.p;const all2=store.get('st1',{});const rec=all2[k]||{};
+  rec[p]=((rec[p]||0)+1)%4;all2[k]=rec;
+  const ks=Object.keys(all2).sort();while(ks.length>90)delete all2[ks.shift()];
+  store.set('st1',all2);PG.salahtracker.render(b)});
 }});
 
 /* home panels */
