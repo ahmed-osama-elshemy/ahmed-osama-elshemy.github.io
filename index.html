@@ -325,6 +325,11 @@ h2::after{background:var(--gold)}
 footer{background:linear-gradient(180deg,rgba(3,30,24,.7),rgba(3,30,24,.97))!important;color:#e9f3ee!important;border-top:1px solid var(--gold)!important}
 /* ===== v5 ===== */
 .v5body .card{margin-bottom:14px}
+.hzw{color:transparent;border-bottom:2px dashed rgba(212,175,55,.55);border-radius:6px;padding:0 3px;display:inline-block}
+.hzw.on{color:inherit;border-bottom:none;padding:0}
+.hzw.miss{border-bottom-color:#d66}
+.hzw.tap{cursor:pointer}
+.hzcap{min-height:20px}
 .sec5 h3{margin:0 0 8px;color:var(--gold2)}
 .sec5 p{margin:8px 0}
 .ayah5{font-size:22px;line-height:2.2;margin:10px 0;color:#fff3c8;text-align:center}
@@ -534,6 +539,7 @@ html body.night .gtabs button.on{background:#cfa94f}
 <div class="view" id="v-friday"><section class="fade"><h2 data-en="Friday (Jumu'ah)" data-ar="يوم الجمعة">x</h2><p class="sub" data-en="Virtues of the day, Surah Al-Kahf, blessings on the Prophet and a weekly checklist. Each text has its source." data-ar="فضل اليوم وسورة الكهف والصلاة على النبي وقائمة سنن أسبوعية. لكل نص مصدره.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-wallpapers"><section class="fade"><h2 data-en="Islamic Wallpapers" data-ar="خلفيات إسلامية">x</h2><p class="sub" data-en="Quran verse wallpapers for your phone in three colours. Made on your device, nothing to download first." data-ar="خلفيات بآيات قرآنية لهاتفك بثلاثة ألوان. تُرسم على جهازك دون تحميل مسبق.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-babynames"><section class="fade"><h2 data-en="Islamic Baby Names" data-ar="أسماء مواليد إسلامية">x</h2><p class="sub" data-en="Names of prophets, Companions and Quranic words, with their meanings and sources. Save your favourites." data-ar="أسماء الأنبياء والصحابة وكلمات من القرآن، بمعانيها ومصادرها. احفظ المفضلة.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
+<div class="view" id="v-hifz"><section class="fade"><h2 data-en="Quran Memorization" data-ar="حفظ القرآن">x</h2><p class="sub" data-en="Pick a surah, recite it aloud, and each correct word appears on screen." data-ar="اختر السورة واقرأها بصوت عالٍ، وكل كلمة صحيحة تظهر على الشاشة.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 </main>
 <footer>
 <div class="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
@@ -883,7 +889,7 @@ const HMON_EN=['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-U
 const HMON_AR=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 const DOW_EN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],DOW_AR=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const HEV={'1-1':['Islamic New Year','رأس السنة الهجرية'],'1-9':["Tasu'a (fasting)",'تاسوعاء (صيام)'],'1-10':['Day of Ashura (fasting)','يوم عاشوراء (صيام)'],'3-12':["Prophet's Birthday",'المولد النبوي'],'7-27':["Isra' and Mi'raj",'الإسراء والمعراج'],'8-15':["Night of Mid-Sha'ban",'ليلة النصف من شعبان'],'9-1':['Ramadan begins','بداية رمضان'],'9-27':['Laylat al-Qadr (most likely)','ليلة القدر (الأرجح)'],'10-1':['Eid al-Fitr','عيد الفطر المبارك'],'12-9':['Day of Arafah','يوم عرفة'],'12-10':['Eid al-Adha','عيد الأضحى المبارك']};
-const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames'];
+const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz'];
 const arD=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
 
@@ -1363,7 +1369,8 @@ MORE.push(
 ['duas','🤲',['Special Duas','أدعية مخصوصة'],['Istikhara, relief, travel, exams, family, with sources.','الاستخارة والفرج والسفر والامتحان والأسرة، بمصادرها.']],
 ['friday','🕌',['Friday (Jumu\'ah)','يوم الجمعة'],['Virtues, Al-Kahf, blessings on the Prophet, checklist.','الفضل والكهف والصلاة على النبي وقائمة السنن.']],
 ['wallpapers','🖼️',['Islamic Wallpapers','خلفيات إسلامية'],['Quran verse wallpapers for your phone.','خلفيات بآيات قرآنية لهاتفك.']],
-['babynames','👶',['Islamic Baby Names','أسماء مواليد إسلامية'],['Prophets, Companions and Quranic names with meanings.','أسماء الأنبياء والصحابة والقرآن بمعانيها.']]
+['babynames','👶',['Islamic Baby Names','أسماء مواليد إسلامية'],['Prophets, Companions and Quranic names with meanings.','أسماء الأنبياء والصحابة والقرآن بمعانيها.']],
+['hifz','🎙️',['Quran Memorization','حفظ القرآن'],['Recite aloud; correct words appear as you say them.','اقرأ بصوت عالٍ؛ الكلمات الصحيحة تظهر أولًا بأول.']]
 );
 const DN_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],DN_AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const dname=d=>AR()?DN_AR[d.getDay()]:DN_EN[d.getDay()];
@@ -1699,6 +1706,120 @@ reg('babynames',{render(b){
  b.querySelector('#bnT').onclick=e=>{const x=e.target.closest('button');if(!x)return;bnTab=x.dataset.k;store.set('bn1t',bnTab);PG.babynames.render(b)};
  const qi=b.querySelector('#bnQ');qi.oninput=()=>{bnQ=qi.value;const p=qi.selectionStart;PG.babynames.render(b);const z=b.querySelector('#bnQ');z.focus();try{z.setSelectionRange(p,p)}catch(e){}};
  b.onclick=e=>{const f=e.target.closest('[data-f]');if(!f)return;const k=f.dataset.f,m=store.get('bn1f',{});m[k]=!m[k];store.set('bn1f',m);PG.babynames.render(b)};
+}});
+
+/* ---- hifz (quran memorization) ---- */
+const JUZS=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+function juzOf(n,a){let j=1;for(let i=0;i<JUZS.length;i++){if(JUZS[i][0]<n||(JUZS[i][0]===n&&JUZS[i][1]<=a))j=i+1}return j}
+function hNorm(w){return String(w||'').replace(/ٰ/g,'ا').replace(/[ً-ْـۖ-ۭ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^ء-ي]/g,'')}
+function hKey(w){return hNorm(w).replace(/ا/g,'')}
+async function hifzSurah(n){
+ if(typeof QTEXT!=='undefined'&&QTEXT[n])return QTEXT[n].map(t=>String(t).replace(/\uFEFF/g,'').trim());
+ const c=store.get('qh1',{});if(c[n])return c[n];
+ const r=await fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani');
+ const j=await r.json();
+ const arr=j.data.ayahs.map(a=>String(a.text).replace(/\uFEFF/g,'').trim());
+ try{c[n]=arr;store.set('qh1',c)}catch(e){try{const c2={};c2[n]=arr;store.set('qh1',c2)}catch(e2){}}
+ return arr}
+function hBuildWords(n,ayahs){
+ const out=[];
+ ayahs.forEach((t,ai)=>{
+  let ws=t.split(/\s+/).filter(x=>x.trim());
+  if(ai===0&&n!==1){const bm=['بسم','الله','الرحمن','الرحيم'];
+   if(ws.length>=4&&bm.every((b,i)=>hNorm(ws[i])===hNorm(b)))ws=ws.slice(4)}
+  ws.forEach(w=>{const nw=hNorm(w);if(nw)out.push({a:ai,t:w,n:nw,s:false})})});
+ return out}
+function hFilter(q){
+ q=(q||'').trim();if(!q)return QMETA;
+ const dm=q.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).match(/\d+/);
+ if(dm){const jz=+dm[0];if(jz>=1&&jz<=30)return QMETA.filter(m=>juzOf(m.n,1)<=jz&&juzOf(m.n,m.a)>=jz)}
+ const nq=hNorm(q),lq=q.toLowerCase(),sq=lq.replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
+ const sqz=x=>x.toLowerCase().replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
+ return QMETA.filter(m=>(nq&&hNorm(m.ar).indexOf(nq)>=0)||m.en.toLowerCase().indexOf(lq)>=0||m.tr.toLowerCase().indexOf(lq)>=0||(sq&&(sqz(m.en).indexOf(sq)>=0||sqz(m.tr).indexOf(sq)>=0)))}
+let hzSur=0,hzWords=[],hzPtr=0,hzMode='',hzRec=null,hzOn=false,hzLang=store.get('hzl','ar-EG'),hzQ='',hzDone=false,hzInterim='',hzErr='';
+function hFeed(txt){
+ String(txt||'').split(/\s+/).forEach(w=>{
+  const nw=hNorm(w);if(!nw)return;
+  const lim=Math.min(hzWords.length,hzPtr+4);
+  const kw=hKey(w);if(!kw)return;
+  for(let j=hzPtr;j<lim;j++){
+   if(hzWords[j].s)continue;
+   const t=hKey(hzWords[j].t);
+   if(t===kw||(t.length>=3&&kw.length>=3&&(t.indexOf(kw)===0||kw.indexOf(t)===0))){
+    hzWords[j].s=true;hzPtr=j+1;break}}});
+ if(hzWords.length&&hzWords.every(x=>x.s))hzDone=true}
+function hStopRec(){hzOn=false;if(hzRec){try{hzRec.onend=null;hzRec.stop()}catch(e){}hzRec=null}}
+function hStartRec(b){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){hzMode='self';hzErr=tr('Voice recognition is not available on this browser, so this is a self-check: tap each word you recited correctly.','التعرف على الصوت غير متاح في هذا المتصفح، فهذا تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة.');PG.hifz.render(b);return}
+ try{hzRec=new SR()}catch(e){hzMode='self';PG.hifz.render(b);return}
+ hzRec.lang=hzLang;hzRec.continuous=true;hzRec.interimResults=true;
+ hzRec.onresult=e=>{let anyFinal=false;for(let i=e.resultIndex;i<e.results.length;i++){
+   const res=e.results[i];
+   if(res.isFinal){hFeed(res[0].transcript);hzInterim='';anyFinal=true}
+   else hzInterim=res[0].transcript}
+  if(hzDone)hStopRec();
+  if(anyFinal||hzDone)PG.hifz.render(b);else hPaintCap(b)};
+ hzRec.onerror=e=>{
+  if(e&&(e.error==='language-not-supported')&&hzLang==='ar-EG'){hzLang='ar-SA';store.set('hzl','ar-SA');try{hzRec.stop()}catch(x){}setTimeout(()=>{if(hzOn)hStartRec(b)},300);return}
+  if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture')){
+   hzOn=false;hzMode='self';hzErr=tr('The microphone was not allowed, so this is a self-check: tap each word you recited correctly. In the app, voice needs a future app update; on Chrome it works after allowing the mic.','لم يُسمح بالميكروفون، فهذا تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة. في التطبيق يحتاج الصوت تحديثًا للتطبيق لاحقًا، وفي كروم يعمل بعد السماح بالميكروفون.')}
+  else hzErr=tr('Voice hiccup - keep reciting or tap Finish.','مشكلة مؤقتة في الصوت - أكمل القراءة أو اضغط إنهاء.');
+  PG.hifz.render(b)};
+ hzRec.onend=()=>{if(hzOn&&!hzDone){try{hzRec.start()}catch(e){}}};
+ hzOn=true;hzErr='';
+ try{hzRec.start()}catch(e){hzOn=false;hzErr=tr('Could not start the microphone.','تعذر تشغيل الميكروفون.');PG.hifz.render(b)}}
+function hPaintCap(b){const c=b.querySelector('#hzCap');if(c)c.textContent=hzInterim}
+reg('hifz',{render(b){
+ if(!hzSur){ /* picker */
+  const L=hFilter(hzQ);
+  let h='<input id="hzQ" type="search" class="cvin" style="width:100%;margin-bottom:14px" placeholder="'+esc(tr('Search a surah name or juz number','ابحث باسم السورة أو رقم الجزء'))+'" value="'+esc(hzQ)+'">';
+  h+='<div class="small" style="margin-bottom:10px">'+tr('114 surahs - the text loads when you pick one.','١١٤ سورة - النص يُحمَّل عند اختيار السورة.')+'</div>';
+  h+=L.map(m=>{const j1=juzOf(m.n,1),j2=juzOf(m.n,m.a);
+   return '<div class="card" data-s="'+m.n+'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div><b class="ar" style="font-size:20px">'+esc(m.ar)+'</b><div class="small">'+esc(m.en)+' · '+nd(m.a)+' '+tr('ayahs','آية')+'</div></div><div class="small" style="white-space:nowrap">'+tr('Juz','الجزء')+' '+nd(j1)+(j2>j1?'–'+nd(j2):'')+'</div></div>'}).join('');
+  if(!L.length)h+='<div class="card"><p>'+tr('No surah matches.','لا توجد سورة مطابقة.')+'</p></div>';
+  b.innerHTML=h;
+  const qi=b.querySelector('#hzQ');qi.oninput=()=>{hzQ=qi.value;const p=qi.selectionStart;PG.hifz.render(b);const z=b.querySelector('#hzQ');z.focus();try{z.setSelectionRange(p,p)}catch(e){}};
+  b.querySelectorAll('[data-s]').forEach(c=>c.onclick=async()=>{
+   hzSur=+c.dataset.s;hzDone=false;hzInterim='';hzErr='';hzMode='voice';
+   b.innerHTML='<div class="card"><p>'+tr('Loading the surah...','جارٍ تحميل السورة...')+'</p></div>';
+   try{const ay=await hifzSurah(hzSur);hzWords=hBuildWords(hzSur,ay);hzPtr=0;PG.hifz.render(b)}
+   catch(e){hzErr=tr('Could not load the surah text. Check the internet and try again.','تعذر تحميل نص السورة. تحقق من الإنترنت وحاول مرة أخرى.');hzSur=0;PG.hifz.render(b);const w=b.querySelector('.note5')||b;const er=document.createElement('div');er.className='card note5';er.textContent=hzErr;b.prepend(er)}});
+  if(hzErr)b.insertAdjacentHTML('afterbegin','<div class="card note5">'+esc(hzErr)+'</div>');
+  return}
+ /* recite screen */
+ const m=QMETA.find(x=>x.n===hzSur);
+ const total=hzWords.length,shown=hzWords.filter(w=>w.s).length;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let h='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap"><div><b class="ar" style="font-size:20px">'+esc(m?m.ar:'')+'</b> <span class="small">'+esc(m?m.en:'')+'</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="hzBack">'+tr('Surahs','السور')+'</button><button type="button" class="btn" id="hzRetry">'+tr('Retry','إعادة')+'</button></div></div>';
+ if(hzErr)h+='<div class="card note5">'+esc(hzErr)+'</div>';
+ if(hzMode==='self'&&!hzErr)h+='<div class="card note5">'+esc(tr('Self-check: tap each word you recited correctly.','تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة.'))+'</div>';
+ if(hzMode==='voice'&&SR)h+='<div class="card" style="text-align:center;margin-bottom:12px"><button type="button" class="btn" id="hzMic" style="min-width:170px">'+(hzOn?'⏹ '+tr('Finish','إنهاء'):'🎙️ '+tr('Start reciting','ابدأ التلاوة'))+'</button><div class="small hzcap" id="hzCap" style="margin-top:8px">'+esc(hzInterim||(hzOn?tr('Listening...','أستمع...'):tr('Tap the mic and recite aloud.','اضغط الميكروفون واقرأ بصوت عالٍ.')))+'</div></div>';
+ if(hzMode==='voice'&&!SR)h+='<div class="card note5">'+esc(tr('Voice recognition is not available on this browser, so this is a self-check: tap each word you recited correctly.','التعرف على الصوت غير متاح في هذا المتصفح، فهذا تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة.'))+'</div>';
+ const effMode=(hzMode==='voice'&&!SR)?'self':hzMode;
+ /* words grouped by ayah */
+ let cur=-1;
+ hzWords.forEach((w,i)=>{if(w.a!==cur){if(cur>=0)h+='</p></div>';cur=w.a;h+='<div class="card"><div class="hlab" style="color:var(--gold);font-weight:700;font-size:12px;margin-bottom:6px">'+tr('Ayah','آية')+' '+nd(cur+1)+'</div><p class="ar" style="line-height:2.4;margin:0">'}
+  h+='<span class="hzw'+(w.s?' on':'')+(hzDone&&!w.s?' miss':'')+(effMode==='self'&&!w.s?' tap':'')+'" data-w="'+i+'">'+esc(w.t)+'</span> '});
+ h+='</p></div>';
+ if(hzDone){
+  const pct=total?Math.round(100*shown/total):0;
+  const missA=[];hzWords.forEach(w=>{if(!w.s&&missA.indexOf(w.a+1)<0)missA.push(w.a+1)});
+  h+='<div class="card sec5" style="text-align:center"><div class="big5" style="font-size:34px;color:var(--gold)">'+nd(pct)+'٪'.replace('٪',AR()?'٪':'%')+'</div><p>'+(shown===total?tr('Mashallah, a perfect recitation!','ما شاء الله، تلاوة كاملة!'):tr('Recited ','قرأت ')+nd(shown)+' '+tr(' of ',' من ')+nd(total)+' '+tr(' words correctly.',' كلمة صحيحة.'))+'</p>'
+   +(missA.length?'<p class="small">'+tr('Needs review: ayah ','تحتاج مراجعة: آية ')+missA.slice(0,12).map(nd).join(AR()?'، ':', ')+(missA.length>12?'…':'')+'</p>':'')
+   +'<div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn" id="hzRetry2">'+tr('Retry','إعادة')+'</button><button type="button" class="btn" id="hzBack2">'+tr('Another surah','سورة أخرى')+'</button></div></div>'}
+ else if(effMode==='self')h+='<div style="text-align:center;margin:12px 0"><button type="button" class="btn" id="hzFin">'+tr('Finish','إنهاء')+'</button></div>';
+ h+='<div class="card"><div class="small">'+tr('Progress: ','التقدم: ')+nd(shown)+' / '+nd(total)+'</div><div style="height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:8px"><div style="height:8px;border-radius:99px;background:var(--gold);width:'+(total?Math.round(100*shown/total):0)+'%"></div></div></div>';
+ b.innerHTML=h;
+ const back=()=>{hStopRec();hzSur=0;hzWords=[];hzDone=false;hzInterim='';hzErr='';hzQ='';PG.hifz.render(b)};
+ const retry=()=>{hStopRec();hzWords.forEach(w=>w.s=false);hzPtr=0;hzDone=false;hzInterim='';hzErr='';PG.hifz.render(b)};
+ const q1=b.querySelector('#hzBack');if(q1)q1.onclick=back;
+ const q2=b.querySelector('#hzBack2');if(q2)q2.onclick=back;
+ const q3=b.querySelector('#hzRetry');if(q3)q3.onclick=retry;
+ const q4=b.querySelector('#hzRetry2');if(q4)q4.onclick=retry;
+ const mic=b.querySelector('#hzMic');if(mic)mic.onclick=()=>{if(hzOn){hStopRec();hzDone=true}PG.hifz.render(b);if(!hzOn&&!hzDone)hStartRec(b)};
+ const fin=b.querySelector('#hzFin');if(fin)fin.onclick=()=>{hzDone=true;PG.hifz.render(b)};
+ if(effMode==='self')b.querySelectorAll('[data-w]').forEach(sp=>sp.onclick=()=>{const i=+sp.dataset.w;if(!hzWords[i].s){hzWords[i].s=true;if(hzWords.every(x=>x.s))hzDone=true;PG.hifz.render(b)}});
 }});
 
 /* home panels */
