@@ -1740,7 +1740,7 @@ function hFilter(q){
  const nq=hNorm(q),lq=q.toLowerCase(),sq=lq.replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
  const sqz=x=>x.toLowerCase().replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
  return QMETA.filter(m=>(nq&&hNorm(m.ar).indexOf(nq)>=0)||m.en.toLowerCase().indexOf(lq)>=0||m.tr.toLowerCase().indexOf(lq)>=0||(sq&&(sqz(m.en).indexOf(sq)>=0||sqz(m.tr).indexOf(sq)>=0)))}
-let hzSur=0,hzWords=[],hzPtr=0,hzMode='',hzRec=null,hzOn=false,hzLang=store.get('hzl','ar-EG'),hzQ='',hzDone=false,hzInterim='',hzErr='';
+let hzSur=0,hzWords=[],hzPtr=0,hzMode='',hzRec=null,hzOn=false,hzLang=store.get('hzl','ar-EG'),hzQ='',hzDone=false,hzInterim='',hzErr='',hzKb='',hzGot=false;
 function hFeed(txt){
  String(txt||'').split(/\s+/).forEach(w=>{
   const nw=hNorm(w);if(!nw)return;
@@ -1755,10 +1755,10 @@ function hFeed(txt){
 function hStopRec(){hzOn=false;if(hzRec){try{hzRec.onend=null;hzRec.stop()}catch(e){}hzRec=null}}
 function hStartRec(b){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){hzMode='self';hzErr=tr('Voice recognition is not available on this browser, so this is a self-check: tap each word you recited correctly.','التعرف على الصوت غير متاح في هذا المتصفح، فهذا تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة.');PG.hifz.render(b);return}
+ if(!SR){hzMode='self';hzErr=tr('Voice recognition is not available on this browser, so this is a self-check: tap each word you recited correctly, or use the keyboard mic below.','التعرف على الصوت غير متاح في هذا المتصفح، فهذا تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة، أو استخدم مايك الكيبورد تحت.');PG.hifz.render(b);return}
  try{hzRec=new SR()}catch(e){hzMode='self';PG.hifz.render(b);return}
  hzRec.lang=hzLang;hzRec.continuous=true;hzRec.interimResults=true;
- hzRec.onresult=e=>{let anyFinal=false;for(let i=e.resultIndex;i<e.results.length;i++){
+ hzRec.onresult=e=>{hzGot=true;let anyFinal=false;for(let i=e.resultIndex;i<e.results.length;i++){
    const res=e.results[i];
    if(res.isFinal){hFeed(res[0].transcript);hzInterim='';anyFinal=true}
    else hzInterim=res[0].transcript}
@@ -1767,13 +1767,21 @@ function hStartRec(b){
  hzRec.onerror=e=>{
   if(e&&(e.error==='language-not-supported')&&hzLang==='ar-EG'){hzLang='ar-SA';store.set('hzl','ar-SA');try{hzRec.stop()}catch(x){}setTimeout(()=>{if(hzOn)hStartRec(b)},300);return}
   if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture')){
-   hzOn=false;hzMode='self';hzErr=tr('The microphone was not allowed, so this is a self-check: tap each word you recited correctly. In the app, voice needs a future app update; on Chrome it works after allowing the mic.','لم يُسمح بالميكروفون، فهذا تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة. في التطبيق يحتاج الصوت تحديثًا للتطبيق لاحقًا، وفي كروم يعمل بعد السماح بالميكروفون.')}
+   hzOn=false;hzMode='self';hzErr=tr('The microphone was not allowed here. Use the keyboard mic below (tap the mic key on your keyboard and recite) or tap the words yourself.','لم يُسمح بالميكروفون هنا. استخدم مايك الكيبورد تحت (اضغط زر المايك على الكيبورد واتلُ) أو اضغط الكلمات بنفسك.')}
   else hzErr=tr('Voice hiccup - keep reciting or tap Finish.','مشكلة مؤقتة في الصوت - أكمل القراءة أو اضغط إنهاء.');
   PG.hifz.render(b)};
  hzRec.onend=()=>{if(hzOn&&!hzDone){try{hzRec.start()}catch(e){}}};
- hzOn=true;hzErr='';
+ hzOn=true;hzErr='';hzGot=false;
+ setTimeout(()=>{if(hzOn&&!hzGot){const c=b.querySelector('#hzCap');if(c)c.textContent=tr('No result? Use the keyboard mic below.','مفيش نتيجة؟ استخدم مايك الكيبورد تحت.')}},12000);
  try{hzRec.start()}catch(e){hzOn=false;hzErr=tr('Could not start the microphone.','تعذر تشغيل الميكروفون.');PG.hifz.render(b)}}
 function hPaintCap(b){const c=b.querySelector('#hzCap');if(c)c.textContent=hzInterim}
+function hKbDelta(prev,v){prev=prev||'';if(!prev)return v;if(v.length>=prev.length&&v.slice(0,prev.length)===prev)return v.slice(prev.length);if(v.length<prev.length&&prev.slice(0,v.length)===v)return '';let i=0;const m=Math.min(prev.length,v.length);while(i<m&&prev[i]===v[i])i++;const st=v.lastIndexOf(' ',i);return v.slice(st<0?0:st+1)}
+function hSync(b){
+ const sp=b.querySelectorAll('[data-w]');let shown=0;
+ hzWords.forEach((w,i)=>{const s=sp[i];if(!s)return;if(w.s){if(!s.classList.contains('on'))s.classList.add('on');s.classList.remove('miss');shown++}});
+ const pr=b.querySelector('#hzProg');if(pr)pr.textContent=tr('Progress: ','التقدم: ')+nd(shown)+' / '+nd(hzWords.length);
+ const ba=b.querySelector('#hzBar');if(ba)ba.style.width=(hzWords.length?Math.round(100*shown/hzWords.length):0)+'%';
+ if(hzWords.length&&hzWords.every(x=>x.s)){hzDone=true;PG.hifz.render(b)}}
 reg('hifz',{render(b){
  if(!hzSur){ /* picker */
   const L=hFilter(hzQ);
@@ -1785,7 +1793,7 @@ reg('hifz',{render(b){
   b.innerHTML=h;
   const qi=b.querySelector('#hzQ');qi.oninput=()=>{hzQ=qi.value;const p=qi.selectionStart;PG.hifz.render(b);const z=b.querySelector('#hzQ');z.focus();try{z.setSelectionRange(p,p)}catch(e){}};
   b.querySelectorAll('[data-s]').forEach(c=>c.onclick=async()=>{
-   hzSur=+c.dataset.s;hzDone=false;hzInterim='';hzErr='';hzMode='voice';
+   hzSur=+c.dataset.s;hzDone=false;hzInterim='';hzErr='';hzMode='voice';hzKb='';
    b.innerHTML='<div class="card"><p>'+tr('Loading the surah...','جارٍ تحميل السورة...')+'</p></div>';
    try{const ay=await hifzSurah(hzSur);hzWords=hBuildWords(hzSur,ay);hzPtr=0;PG.hifz.render(b)}
    catch(e){hzErr=tr('Could not load the surah text. Check the internet and try again.','تعذر تحميل نص السورة. تحقق من الإنترنت وحاول مرة أخرى.');hzSur=0;PG.hifz.render(b);const w=b.querySelector('.note5')||b;const er=document.createElement('div');er.className='card note5';er.textContent=hzErr;b.prepend(er)}});
@@ -1799,8 +1807,9 @@ reg('hifz',{render(b){
  if(hzErr)h+='<div class="card note5">'+esc(hzErr)+'</div>';
  if(hzMode==='self'&&!hzErr)h+='<div class="card note5">'+esc(tr('Self-check: tap each word you recited correctly.','تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة.'))+'</div>';
  if(hzMode==='voice'&&SR)h+='<div class="card" style="text-align:center;margin-bottom:12px"><button type="button" class="btn" id="hzMic" style="min-width:170px">'+(hzOn?'⏹ '+tr('Finish','إنهاء'):'🎙️ '+tr('Start reciting','ابدأ التلاوة'))+'</button><div class="small hzcap" id="hzCap" style="margin-top:8px">'+esc(hzInterim||(hzOn?tr('Listening...','أستمع...'):tr('Tap the mic and recite aloud.','اضغط الميكروفون واقرأ بصوت عالٍ.')))+'</div></div>';
- if(hzMode==='voice'&&!SR)h+='<div class="card note5">'+esc(tr('Voice recognition is not available on this browser, so this is a self-check: tap each word you recited correctly.','التعرف على الصوت غير متاح في هذا المتصفح، فهذا تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة.'))+'</div>';
+ if(hzMode==='voice'&&!SR)h+='<div class="card note5">'+esc(tr('Voice recognition is not available on this browser, so this is a self-check: tap each word you recited correctly, or use the keyboard mic below.','التعرف على الصوت غير متاح في هذا المتصفح، فهذا تقييم ذاتي: اضغط على كل كلمة قرأتها صحيحة، أو استخدم مايك الكيبورد تحت.'))+'</div>';
  const effMode=(hzMode==='voice'&&!SR)?'self':hzMode;
+ if(!hzDone)h+='<div class="card" style="margin-bottom:12px"><div class="small" style="margin-bottom:8px">'+tr('Or use your keyboard mic: tap the mic key on the keyboard and recite - the words appear here as you speak.','أو استخدم مايك الكيبورد: اضغط زر المايك على الكيبورد واتلُ، والكلمات هتظهر هنا وانت بتقرأ.')+'</div><input id="hzKb" class="cvin" type="text" dir="rtl" lang="ar" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%" placeholder="'+tr('Tap the keyboard mic and recite...','اضغط مايك الكيبورد واتلُ...')+'"></div>';
  /* words grouped by ayah */
  let cur=-1;
  hzWords.forEach((w,i)=>{if(w.a!==cur){if(cur>=0)h+='</p></div>';cur=w.a;h+='<div class="card"><div class="hlab" style="color:var(--gold);font-weight:700;font-size:12px;margin-bottom:6px">'+tr('Ayah','آية')+' '+nd(cur+1)+'</div><p class="ar" style="line-height:2.4;margin:0">'}
@@ -1813,16 +1822,17 @@ reg('hifz',{render(b){
    +(missA.length?'<p class="small">'+tr('Needs review: ayah ','تحتاج مراجعة: آية ')+missA.slice(0,12).map(nd).join(AR()?'، ':', ')+(missA.length>12?'…':'')+'</p>':'')
    +'<div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn" id="hzRetry2">'+tr('Retry','إعادة')+'</button><button type="button" class="btn" id="hzBack2">'+tr('Another surah','سورة أخرى')+'</button></div></div>'}
  else if(effMode==='self')h+='<div style="text-align:center;margin:12px 0"><button type="button" class="btn" id="hzFin">'+tr('Finish','إنهاء')+'</button></div>';
- h+='<div class="card"><div class="small">'+tr('Progress: ','التقدم: ')+nd(shown)+' / '+nd(total)+'</div><div style="height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:8px"><div style="height:8px;border-radius:99px;background:var(--gold);width:'+(total?Math.round(100*shown/total):0)+'%"></div></div></div>';
+ h+='<div class="card"><div class="small" id="hzProg">'+tr('Progress: ','التقدم: ')+nd(shown)+' / '+nd(total)+'</div><div style="height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:8px"><div id="hzBar" style="height:8px;border-radius:99px;background:var(--gold);width:'+(total?Math.round(100*shown/total):0)+'%"></div></div></div>';
  b.innerHTML=h;
- const back=()=>{hStopRec();hzSur=0;hzWords=[];hzDone=false;hzInterim='';hzErr='';hzQ='';PG.hifz.render(b)};
- const retry=()=>{hStopRec();hzWords.forEach(w=>w.s=false);hzPtr=0;hzDone=false;hzInterim='';hzErr='';PG.hifz.render(b)};
+ const back=()=>{hStopRec();hzSur=0;hzWords=[];hzDone=false;hzInterim='';hzErr='';hzQ='';hzKb='';PG.hifz.render(b)};
+ const retry=()=>{hStopRec();hzWords.forEach(w=>w.s=false);hzPtr=0;hzDone=false;hzInterim='';hzErr='';hzKb='';PG.hifz.render(b)};
  const q1=b.querySelector('#hzBack');if(q1)q1.onclick=back;
  const q2=b.querySelector('#hzBack2');if(q2)q2.onclick=back;
  const q3=b.querySelector('#hzRetry');if(q3)q3.onclick=retry;
  const q4=b.querySelector('#hzRetry2');if(q4)q4.onclick=retry;
  const mic=b.querySelector('#hzMic');if(mic)mic.onclick=()=>{if(hzOn){hStopRec();hzDone=true}PG.hifz.render(b);if(!hzOn&&!hzDone)hStartRec(b)};
  const fin=b.querySelector('#hzFin');if(fin)fin.onclick=()=>{hzDone=true;PG.hifz.render(b)};
+ const kbi=b.querySelector('#hzKb');if(kbi)kbi.oninput=()=>{const v=kbi.value;const d=hKbDelta(hzKb,v);hzKb=v;if(d.trim()){hFeed(d);hSync(b)}};
  if(effMode==='self')b.querySelectorAll('[data-w]').forEach(sp=>sp.onclick=()=>{const i=+sp.dataset.w;if(!hzWords[i].s){hzWords[i].s=true;if(hzWords.every(x=>x.s))hzDone=true;PG.hifz.render(b)}});
 }});
 
