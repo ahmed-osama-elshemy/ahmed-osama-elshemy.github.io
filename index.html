@@ -541,6 +541,7 @@ html body.night .gtabs button.on{background:#cfa94f}
 <div class="view" id="v-babynames"><section class="fade"><h2 data-en="Islamic Baby Names" data-ar="أسماء مواليد إسلامية">x</h2><p class="sub" data-en="Names of prophets, Companions and Quranic words, with their meanings and sources. Save your favourites." data-ar="أسماء الأنبياء والصحابة وكلمات من القرآن، بمعانيها ومصادرها. احفظ المفضلة.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-hifz"><section class="fade"><h2 data-en="Quran Memorization" data-ar="حفظ القرآن">x</h2><p class="sub" data-en="Pick a surah, recite it aloud, and each correct word appears on screen." data-ar="اختر السورة واقرأها بصوت عالٍ، وكل كلمة صحيحة تظهر على الشاشة.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-salahtracker"><section class="fade"><h2 data-en="Prayer Tracker" data-ar="متتبع الصلوات">x</h2><p class="sub" data-en="Log the five daily prayers and keep your streak." data-ar="سجّل الصلوات الخمس اليومية وحافظ على سلسلتك.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
+<div class="view" id="v-monthly"><section class="fade"><h2 data-en="Monthly Prayer Times" data-ar="مواقيت الشهر">x</h2><p class="sub" data-en="A full month timetable for your city, like an imsakiya." data-ar="جدول الشهر كاملًا لمدينتك مثل الإمساكية.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 </main>
 <footer>
 <div class="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
@@ -890,7 +891,7 @@ const HMON_EN=['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-U
 const HMON_AR=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 const DOW_EN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],DOW_AR=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const HEV={'1-1':['Islamic New Year','رأس السنة الهجرية'],'1-9':["Tasu'a (fasting)",'تاسوعاء (صيام)'],'1-10':['Day of Ashura (fasting)','يوم عاشوراء (صيام)'],'3-12':["Prophet's Birthday",'المولد النبوي'],'7-27':["Isra' and Mi'raj",'الإسراء والمعراج'],'8-15':["Night of Mid-Sha'ban",'ليلة النصف من شعبان'],'9-1':['Ramadan begins','بداية رمضان'],'9-27':['Laylat al-Qadr (most likely)','ليلة القدر (الأرجح)'],'10-1':['Eid al-Fitr','عيد الفطر المبارك'],'12-9':['Day of Arafah','يوم عرفة'],'12-10':['Eid al-Adha','عيد الأضحى المبارك']};
-const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz','salahtracker'];
+const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz','salahtracker','monthly'];
 const arD=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
 
@@ -1372,7 +1373,8 @@ MORE.push(
 ['wallpapers','🖼️',['Islamic Wallpapers','خلفيات إسلامية'],['Quran verse wallpapers for your phone.','خلفيات بآيات قرآنية لهاتفك.']],
 ['babynames','👶',['Islamic Baby Names','أسماء مواليد إسلامية'],['Prophets, Companions and Quranic names with meanings.','أسماء الأنبياء والصحابة والقرآن بمعانيها.']],
 ['hifz','🎙️',['Quran Memorization','حفظ القرآن'],['Recite aloud; correct words appear as you say them.','اقرأ بصوت عالٍ؛ الكلمات الصحيحة تظهر أولًا بأول.']],
-['salahtracker','✅',['Prayer Tracker','متتبع الصلوات'],['Log the five prayers and keep your streak.','سجّل الصلوات الخمس وحافظ على سلسلتك.']]
+['salahtracker','✅',['Prayer Tracker','متتبع الصلوات'],['Log the five prayers and keep your streak.','سجّل الصلوات الخمس وحافظ على سلسلتك.']],
+['monthly','📅',['Monthly Prayer Times','مواقيت الشهر'],['A full month timetable for your city.','جدول الشهر كاملًا لمدينتك.']]
 );
 const DN_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],DN_AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const dname=d=>AR()?DN_AR[d.getDay()]:DN_EN[d.getDay()];
@@ -1858,6 +1860,43 @@ reg('salahtracker',{render(b){
   rec[p]=((rec[p]||0)+1)%4;all2[k]=rec;
   const ks=Object.keys(all2).sort();while(ks.length>90)delete all2[ks.shift()];
   store.set('st1',all2);PG.salahtracker.render(b)});
+}});
+
+/* ---- monthly prayer times ---- */
+const PT_COLS=[['Fajr','Fajr','الفجر'],['Sunrise','Sunrise','الشروق'],['Dhuhr','Dhuhr','الظهر'],['Asr','Asr','العصر'],['Maghrib','Maghrib','المغرب'],['Isha','Isha','العشاء']];
+let ptY=0,ptM=0,ptErr='';
+async function ptFetch(y,m){
+ const k=y+'-'+String(m).padStart(2,'0');
+ const c=store.get('ptm1',{});if(c[k])return c[k];
+ const r=await fetch('https://api.aladhan.com/v1/calendar/'+y+'/'+m+'?latitude='+place.lat+'&longitude='+place.lon+'&method=5');
+ const j=await r.json();
+ if(!j||!j.data)throw new Error('bad');
+ const rows=j.data.map(d=>({g:d.date.gregorian,tt:d.timings}));
+ try{c[k]=rows;store.set('ptm1',c)}catch(e){try{const c2={};c2[k]=rows;store.set('ptm1',c2)}catch(e2){}}
+ return rows}
+function ptClean(t){return String(t||'').slice(0,5)}
+reg('monthly',{render(b){
+ if(!ptY){const t0=new Date();ptY=t0.getFullYear();ptM=t0.getMonth()+1}
+ const MN_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const MN_AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+ let h='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px"><button type="button" class="btn" id="ptPrev">'+tr('Previous','السابق')+'</button><div style="text-align:center"><b>'+esc((AR()?MN_AR:MN_EN)[ptM-1])+' '+nd(ptY)+'</b><div class="small">'+esc(place.name)+'</div></div><button type="button" class="btn" id="ptNext">'+tr('Next','التالي')+'</button></div>';
+ if(ptErr)h+='<div class="card note5">'+esc(ptErr)+'</div>';
+ h+='<div id="ptBox"><div class="card"><p>'+tr('Loading the month...','جارٍ تحميل الشهر...')+'</p></div></div>';
+ h+='<p class="src5">'+tr('Times use the Egyptian General Authority of Survey method, same as the Prayer Times page. Cached on your device after the first load.','المواقيت بطريقة الهيئة المصرية العامة للمساحة مثل صفحة مواقيت الصلاة. تُحفظ على جهازك بعد أول تحميل.')+'</p>';
+ b.innerHTML=h;
+ b.querySelector('#ptPrev').onclick=()=>{ptM--;if(ptM<1){ptM=12;ptY--}ptErr='';PG.monthly.render(b)};
+ b.querySelector('#ptNext').onclick=()=>{ptM++;if(ptM>12){ptM=1;ptY++}ptErr='';PG.monthly.render(b)};
+ ptFetch(ptY,ptM).then(rows=>{
+  const box=b.querySelector('#ptBox');if(!box)return;
+  const now=new Date();
+  let t='<div class="card" style="padding:8px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center;white-space:nowrap"><tr style="color:var(--gold);font-weight:700"><th style="padding:6px 4px">'+tr('Day','اليوم')+'</th>'+PT_COLS.map(c=>'<th style="padding:6px 4px">'+esc(pick([c[1],c[2]]))+'</th>').join('')+'</tr>';
+  rows.forEach(r=>{
+   const d=new Date(+r.g.year,+r.g.month-1,+r.g.day);
+   const today=d.toDateString()===now.toDateString();
+   t+='<tr'+(today?' style="background:rgba(212,175,55,.18);border-radius:8px;font-weight:700"':'')+'><td style="padding:6px 4px">'+esc((AR()?DN_AR:DN_EN)[d.getDay()]).slice(0,AR()?6:3)+' '+nd(+r.g.day)+'</td>'+PT_COLS.map(c=>'<td style="padding:6px 4px">'+esc(ptClean(r.tt[c[0]]))+'</td>').join('')+'</tr>'});
+  t+='</table></div>';
+  box.innerHTML=t;
+ }).catch(e=>{const box=b.querySelector('#ptBox');if(box)box.innerHTML='<div class="card note5">'+tr('Could not load the month. Check the internet and try again.','تعذر تحميل الشهر. تحقق من الإنترنت وحاول مرة أخرى.')+'</div>'});
 }});
 
 /* home panels */
