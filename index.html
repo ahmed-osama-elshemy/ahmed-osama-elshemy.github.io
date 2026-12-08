@@ -381,6 +381,14 @@ html body{background-attachment:scroll!important}
 .tly{display:inline-block;font-size:11.5px;font-weight:700;color:#052018;background:var(--gold);border-radius:999px;padding:2px 9px;margin-bottom:6px}
 .tlc h3{margin:2px 0 6px;font-size:15px;line-height:1.5}
 .tlc p{margin:0;font-size:13.5px;line-height:1.8}
+
+/* rawatib tracker */
+.rwrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin:8px 0;border:1px solid rgba(212,175,55,.4);border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.rwrow.on{border-color:var(--gold);background:rgba(212,175,55,.16)}
+.rwrow .rwt{flex:1;font-size:14px;line-height:1.5}
+.rwrow .rwk{font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap}
+.rwbar{height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:12px}
+.rwbar i{display:block;height:100%;background:var(--gold);width:0}
 </style>
 <style>
 #nightBtn{align-self:center;line-height:1;padding:9px 12px;min-width:0;margin-inline-start:6px;flex:none}
@@ -554,6 +562,7 @@ html body.night .gtabs button.on{background:#cfa94f}
 <div class="view" id="v-monthly"><section class="fade"><h2 data-en="Monthly Prayer Times" data-ar="مواقيت الشهر">x</h2><p class="sub" data-en="A full month timetable for your city, like an imsakiya." data-ar="جدول الشهر كاملًا لمدينتك مثل الإمساكية.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-seerah"><section class="fade"><h2 data-en="Prophetic Biography" data-ar="السيرة النبوية">x</h2><p class="sub" data-en="A short timeline of the Prophet's life, with a source for each event." data-ar="خط زمني مختصر لحياة النبي صلى الله عليه وسلم مع مصدر لكل حدث.">x</p><div class="v5body"></div><p class="src" data-en="Dates follow the well-known biography (Ibn Hisham). Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="التواريخ حسب السيرة المشهورة (ابن هشام). النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
 <div class="view" id="v-duatimes"><section class="fade"><h2 data-en="When Du'a Is Answered" data-ar="أوقات إجابة الدعاء">x</h2><p class="sub" data-en="Times and states the Sunnah mentions as times when du'a is answered. Du'a is allowed at any time." data-ar="أوقات وأحوال وردت في السنة يُرجى فيها إجابة الدعاء. والدعاء مشروع في كل وقت.">x</p><div class="v5body"></div><p class="src" data-en="Texts are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
+<div class="view" id="v-rawatib"><section class="fade"><h2 data-en="The Regular Sunnah Prayers" data-ar="السنن الرواتب">x</h2><p class="sub" data-en="The twelve rak'ahs the Prophet ﷺ kept around the five prayers, with a daily tracker." data-ar="اثنتا عشرة ركعة كان النبي ﷺ يحافظ عليها حول الصلوات الخمس، مع متابعة يومية.">x</p><div class="v5body"></div><p class="src" data-en="Texts are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
 </main>
 <footer>
 <div class="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
@@ -903,7 +912,7 @@ const HMON_EN=['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-U
 const HMON_AR=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 const DOW_EN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],DOW_AR=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const HEV={'1-1':['Islamic New Year','رأس السنة الهجرية'],'1-9':["Tasu'a (fasting)",'تاسوعاء (صيام)'],'1-10':['Day of Ashura (fasting)','يوم عاشوراء (صيام)'],'3-12':["Prophet's Birthday",'المولد النبوي'],'7-27':["Isra' and Mi'raj",'الإسراء والمعراج'],'8-15':["Night of Mid-Sha'ban",'ليلة النصف من شعبان'],'9-1':['Ramadan begins','بداية رمضان'],'9-27':['Laylat al-Qadr (most likely)','ليلة القدر (الأرجح)'],'10-1':['Eid al-Fitr','عيد الفطر المبارك'],'12-9':['Day of Arafah','يوم عرفة'],'12-10':['Eid al-Adha','عيد الأضحى المبارك']};
-const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz','salahtracker','monthly','seerah','duatimes'];
+const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz','salahtracker','monthly','seerah','duatimes','rawatib'];
 const arD=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
 
@@ -1422,6 +1431,43 @@ reg('duatimes',{render(b){
  b.innerHTML=DT.map((x,i)=>'<div class="card"><h3><span class="nn">'+nd(i+1)+'</span>'+esc(pick(x[1]))+'</h3><p>'+esc(pick(x[2]))+'</p><p class="src5" style="margin:8px 0 0">'+esc(pick(x[3]))+'</p></div>').join('')
  +'<div class="card note5"><p style="margin:0">'+esc(tr('Du\'a is allowed at any time; these are times the Sunnah singles out. Ask a scholar about your case.','\u0627\u0644\u062f\u0639\u0627\u0621 \u0645\u0634\u0631\u0648\u0639 \u0641\u064a \u0643\u0644 \u0648\u0642\u062a\u060c \u0648\u0647\u0630\u0647 \u0623\u0648\u0642\u0627\u062a \u062e\u0635\u062a\u0647\u0627 \u0627\u0644\u0633\u0646\u0629. \u0648\u0627\u0631\u062c\u0639 \u0623\u0647\u0644 \u0627\u0644\u0639\u0644\u0645 \u0641\u064a \u062d\u0627\u0644\u062a\u0643.'))+'</p></div>'}});
 
+
+/* ---- rawatib ---- */
+const RWT=[
+[2,['Two before Fajr','\u0631\u0643\u0639\u062a\u0627\u0646 \u0642\u0628\u0644 \u0627\u0644\u0641\u062c\u0631'],
+ ['The Prophet \ufdfa said: the two rak\'ahs of Fajr are better than the world and all it contains.','\u0642\u0627\u0644 \u0627\u0644\u0646\u0628\u064a \ufdfa: \u0631\u0643\u0639\u062a\u0627 \u0627\u0644\u0641\u062c\u0631 \u062e\u064a\u0631 \u0645\u0646 \u0627\u0644\u062f\u0646\u064a\u0627 \u0648\u0645\u0627 \u0641\u064a\u0647\u0627.'],
+ ['Muslim 725','\u0645\u0633\u0644\u0645 \u0667\u0662\u0665']],
+[4,['Four before Dhuhr','\u0623\u0631\u0628\u0639 \u0642\u0628\u0644 \u0627\u0644\u0638\u0647\u0631'],
+ ['Whoever prays four before Dhuhr and four after, Allah forbids him to the Fire.','\u0645\u0646 \u0635\u0644\u0649 \u0623\u0631\u0628\u0639\u064b\u0627 \u0642\u0628\u0644 \u0627\u0644\u0638\u0647\u0631 \u0648\u0623\u0631\u0628\u0639\u064b\u0627 \u0628\u0639\u062f\u0647\u0627 \u062d\u0631\u0645\u0647 \u0627\u0644\u0644\u0647 \u0639\u0644\u0649 \u0627\u0644\u0646\u0627\u0631.'],
+ ['Muslim 728','\u0645\u0633\u0644\u0645 \u0667\u0662\u0668']],
+[2,['Two after Dhuhr','\u0631\u0643\u0639\u062a\u0627\u0646 \u0628\u0639\u062f \u0627\u0644\u0638\u0647\u0631'],
+ ['With these the twelve rak\'ahs are completed.','\u0628\u0647\u0645\u0627 \u062a\u062a\u0645 \u0627\u0644\u0627\u062b\u0646\u062a\u0627 \u0639\u0634\u0631\u0629 \u0631\u0643\u0639\u0629.'],
+ ['At-Tirmidhi 415','\u0627\u0644\u062a\u0631\u0645\u0630\u064a \u0664\u0661\u0665']],
+[2,['Two after Maghrib','\u0631\u0643\u0639\u062a\u0627\u0646 \u0628\u0639\u062f \u0627\u0644\u0645\u063a\u0631\u0628'],
+ ['Two rak\'ahs after the obligatory prayer.','\u0631\u0643\u0639\u062a\u0627\u0646 \u0628\u0639\u062f \u0627\u0644\u0641\u0631\u064a\u0636\u0629.'],
+ ['At-Tirmidhi 415','\u0627\u0644\u062a\u0631\u0645\u0630\u064a \u0664\u0661\u0665']],
+[2,['Two after Isha','\u0631\u0643\u0639\u062a\u0627\u0646 \u0628\u0639\u062f \u0627\u0644\u0639\u0634\u0627\u0621'],
+ ['Two rak\'ahs after the obligatory prayer, before the witr.','\u0631\u0643\u0639\u062a\u0627\u0646 \u0628\u0639\u062f \u0627\u0644\u0641\u0631\u064a\u0636\u0629\u060c \u0642\u0628\u0644 \u0627\u0644\u0648\u062a\u0631.'],
+ ['At-Tirmidhi 415','\u0627\u0644\u062a\u0631\u0645\u0630\u064a \u0664\u0661\u0665']]
+];
+function rwToday(){return new Date().toISOString().slice(0,10)}
+function rwState(){let s=null;try{s=store.get('rw1',null)}catch(e){}const d=rwToday();if(!s||s.d!==d||!Array.isArray(s.v)||s.v.length!==RWT.length)return{d,v:RWT.map(()=>0)};return s}
+function rwDraw(b){
+ const s=rwState();
+ const done=s.v.reduce((a,x,i)=>a+(x?RWT[i][0]:0),0);
+ const tot=RWT.reduce((a,x)=>a+x[0],0);
+ b.innerHTML='<div class="card"><div class="hlab">'+esc(tr('Today','اليوم'))+'</div><div class="big" id="rwN">'+nd(done)+' / '+nd(tot)+'</div><div class="small">'+esc(tr('rak\'ahs of the regular sunnah prayed today','ركعة من السنن الرواتب اليوم'))+'</div>'
+  +'<div class="rwbar"><i id="rwB"></i></div>'
+  +RWT.map((x,i)=>'<button type="button" class="rwrow'+(s.v[i]?' on':'')+'" data-i="'+i+'"><span class="nn">'+(s.v[i]?'\u2713':nd(i+1))+'</span><span class="rwt">'+esc(pick(x[1]))+'</span><span class="rwk">'+nd(x[0])+'</span></button>').join('')
+  +'<p class="src5" style="margin:10px 0 0">'+esc(tr('Saved on this device and reset each day.','يُحفظ على هذا الجهاز ويُصفَّر كل يوم.'))+'</p></div>'
+  +RWT.map(x=>'<div class="card"><h3>'+esc(pick(x[1]))+'</h3><p>'+esc(pick(x[2]))+'</p><p class="src5" style="margin:8px 0 0">'+esc(pick(x[3]))+'</p></div>').join('')
+  +'<div class="card note5"><h3>'+esc(tr('The twelve in one hadith','الاثنتا عشرة في حديث واحد'))+'</h3><p>'+esc(tr('Whoever prays twelve rak\'ahs in a day and a night, a house is built for him in Paradise.','\u0645\u0646 \u0635\u0644\u0649 \u0641\u064a \u064a\u0648\u0645 \u0648\u0644\u064a\u0644\u0629 \u0627\u062b\u0646\u062a\u064a \u0639\u0634\u0631\u0629 \u0631\u0643\u0639\u0629 \u062a\u0637\u0648\u0639\u064b\u0627 \u0628\u0646\u064a \u0627\u0644\u0644\u0647 \u0644\u0647 \u0628\u064a\u062a\u064b\u0627 \u0641\u064a \u0627\u0644\u062c\u0646\u0629.'))+'</p><p class="src5" style="margin:8px 0 0">'+esc(tr('Muslim 728 · At-Tirmidhi 415','\u0645\u0633\u0644\u0645 \u0667\u0662\u0668 \u00b7 \u0627\u0644\u062a\u0631\u0645\u0630\u064a \u0664\u0661\u0665'))+'</p></div>'
+  +'<div class="card note5"><p style="margin:0">'+esc(tr('These are voluntary, not obligatory. The witr after Isha is a confirmed sunnah and is not counted among the twelve. Ask a scholar about your case.','\u0647\u0630\u0647 \u0633\u0646\u0646 \u0644\u0627 \u0648\u0627\u062c\u0628\u0629\u060c \u0648\u0627\u0644\u0648\u062a\u0631 \u0628\u0639\u062f \u0627\u0644\u0639\u0634\u0627\u0621 \u0633\u0646\u0629 \u0645\u0624\u0643\u062f\u0629 \u0648\u0644\u064a\u0633 \u0645\u0646 \u0627\u0644\u0627\u062b\u0646\u062a\u064a \u0639\u0634\u0631\u0629. \u0648\u0627\u0631\u062c\u0639 \u0623\u0647\u0644 \u0627\u0644\u0639\u0644\u0645 \u0641\u064a \u062d\u0627\u0644\u062a\u0643.'))+'</p></div>';
+ const bar=b.querySelector('#rwB');if(bar)bar.style.width=Math.round(done/tot*100)+'%';
+ b.querySelectorAll('.rwrow').forEach(el=>el.onclick=()=>{const i=+el.dataset.i,s2=rwState();s2.v[i]=s2.v[i]?0:1;try{store.set('rw1',s2)}catch(e){}rwDraw(b)});
+}
+reg('rawatib',{render(b){rwDraw(b)}});
+
 window.V5MORE=MORE;
 function cards(){return MORE.map(m=>'<a class="wcard" href="#/'+m[0]+'"><span class="go">'+(AR()?'←':'→')+'</span><div class="wi">'+m[1]+'</div><h3>'+pick(m[2])+'</h3><p>'+pick(m[3])+'</p></a>').join('')}
 reg('more',{render(b){b.innerHTML='<div class="wgrid">'+cards()+'</div>'}});
@@ -1504,7 +1550,8 @@ MORE.push(
 ['salahtracker','✅',['Prayer Tracker','متتبع الصلوات'],['Log the five prayers and keep your streak.','سجّل الصلوات الخمس وحافظ على سلسلتك.']],
 ['monthly','📅',['Monthly Prayer Times','مواقيت الشهر'],['A full month timetable for your city.','جدول الشهر كاملًا لمدينتك.']],
 ['seerah','📖',['Prophetic Biography','السيرة النبوية'],['A short timeline of his life, with sources.','خط زمني مختصر لحياته صلى الله عليه وسلم بمصادرها.']],
-['duatimes','⏳',['When Du\'a Is Answered','أوقات إجابة الدعاء'],['Times and states from the Sunnah, with sources.','أوقات وأحوال من السنة بمصادرها.']]
+['duatimes','⏳',['When Du\'a Is Answered','أوقات إجابة الدعاء'],['Times and states from the Sunnah, with sources.','أوقات وأحوال من السنة بمصادرها.']],
+['rawatib','🕌',['The Regular Sunnah Prayers','السنن الرواتب'],['The twelve rak\'ahs and a daily tracker.','الاثنتا عشرة ركعة مع متابعة يومية.']]
 );
 const DN_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],DN_AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const dname=d=>AR()?DN_AR[d.getDay()]:DN_EN[d.getDay()];
