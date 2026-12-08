@@ -553,6 +553,7 @@ html body.night .gtabs button.on{background:#cfa94f}
 <div class="view" id="v-salahtracker"><section class="fade"><h2 data-en="Prayer Tracker" data-ar="متتبع الصلوات">x</h2><p class="sub" data-en="Log the five daily prayers and keep your streak." data-ar="سجّل الصلوات الخمس اليومية وحافظ على سلسلتك.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-monthly"><section class="fade"><h2 data-en="Monthly Prayer Times" data-ar="مواقيت الشهر">x</h2><p class="sub" data-en="A full month timetable for your city, like an imsakiya." data-ar="جدول الشهر كاملًا لمدينتك مثل الإمساكية.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتحقق.">x</p></section></div>
 <div class="view" id="v-seerah"><section class="fade"><h2 data-en="Prophetic Biography" data-ar="السيرة النبوية">x</h2><p class="sub" data-en="A short timeline of the Prophet's life, with a source for each event." data-ar="خط زمني مختصر لحياة النبي صلى الله عليه وسلم مع مصدر لكل حدث.">x</p><div class="v5body"></div><p class="src" data-en="Dates follow the well-known biography (Ibn Hisham). Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="التواريخ حسب السيرة المشهورة (ابن هشام). النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
+<div class="view" id="v-duatimes"><section class="fade"><h2 data-en="When Du'a Is Answered" data-ar="أوقات إجابة الدعاء">x</h2><p class="sub" data-en="Times and states the Sunnah mentions as times when du'a is answered. Du'a is allowed at any time." data-ar="أوقات وأحوال وردت في السنة يُرجى فيها إجابة الدعاء. والدعاء مشروع في كل وقت.">x</p><div class="v5body"></div><p class="src" data-en="Texts are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
 </main>
 <footer>
 <div class="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
@@ -902,7 +903,7 @@ const HMON_EN=['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-U
 const HMON_AR=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 const DOW_EN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],DOW_AR=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const HEV={'1-1':['Islamic New Year','رأس السنة الهجرية'],'1-9':["Tasu'a (fasting)",'تاسوعاء (صيام)'],'1-10':['Day of Ashura (fasting)','يوم عاشوراء (صيام)'],'3-12':["Prophet's Birthday",'المولد النبوي'],'7-27':["Isra' and Mi'raj",'الإسراء والمعراج'],'8-15':["Night of Mid-Sha'ban",'ليلة النصف من شعبان'],'9-1':['Ramadan begins','بداية رمضان'],'9-27':['Laylat al-Qadr (most likely)','ليلة القدر (الأرجح)'],'10-1':['Eid al-Fitr','عيد الفطر المبارك'],'12-9':['Day of Arafah','يوم عرفة'],'12-10':['Eid al-Adha','عيد الأضحى المبارك']};
-const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz','salahtracker','monthly','seerah'];
+const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz','salahtracker','monthly','seerah','duatimes'];
 const arD=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
 
@@ -1389,6 +1390,38 @@ reg('seerah',{render(b){
  if(!b.dataset.init){b.dataset.init=1;b.innerHTML='<div class="srchips" id="srC"></div><div id="srL"></div>';b.querySelector('#srC').onclick=e=>{const t=e.target.closest('[data-p]');if(!t)return;sq=t.dataset.p;srDraw(b)}}
  srDraw(b)}});
 
+
+/* ---- dua times ---- */
+const DT=[
+['\uD83C\uDF19',['The last third of the night','\u0627\u0644\u062b\u0644\u062b \u0627\u0644\u0623\u062e\u064a\u0631 \u0645\u0646 \u0627\u0644\u0644\u064a\u0644'],
+ ['He descends to the lowest heaven and says: who is calling on Me that I may answer him?','\u064a\u0646\u0632\u0644 \u0631\u0628\u0646\u0627 \u062a\u0628\u0627\u0631\u0643 \u0648\u062a\u0639\u0627\u0644\u0649 \u0641\u064a\u0642\u0648\u0644: \u0647\u0644 \u0645\u0646 \u062f\u0627\u0639\u064d \u0641\u0623\u0633\u062a\u062c\u064a\u0628 \u0644\u0647\u061f'],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']],
+['\uD83D\uDD4C',['Between the adhan and the iqamah','\u0628\u064a\u0646 \u0627\u0644\u0623\u0630\u0627\u0646 \u0648\u0627\u0644\u0625\u0642\u0627\u0645\u0629'],
+ ['Du\'a is not turned away between the adhan and the iqamah.','\u0627\u0644\u062f\u0639\u0627\u0621 \u0644\u0627 \u064a\u064f\u0631\u062f \u0628\u064a\u0646 \u0627\u0644\u0623\u0630\u0627\u0646 \u0648\u0627\u0644\u0625\u0642\u0627\u0645\u0629.'],
+ ['At-Tirmidhi and Abu Dawud','\u0627\u0644\u062a\u0631\u0645\u0630\u064a \u0648\u0623\u0628\u0648 \u062f\u0627\u0648\u062f']],
+['\uD83E\uDD32',['While prostrating','\u0641\u064a \u0627\u0644\u0633\u062c\u0648\u062f'],
+ ['The closest a servant is to his Lord is when he is prostrating, so make plenty of du\'a.','\u0623\u0642\u0631\u0628 \u0645\u0627 \u064a\u0643\u0648\u0646 \u0627\u0644\u0639\u0628\u062f \u0645\u0646 \u0631\u0628\u0647 \u0648\u0647\u0648 \u0633\u0627\u062c\u062f\u060c \u0641\u0623\u0643\u062b\u0631\u0648\u0627 \u0627\u0644\u062f\u0639\u0627\u0621.'],
+ ['Muslim','\u0645\u0633\u0644\u0645']],
+['\uD83C\uDF7D',['When the fasting person breaks his fast','\u0639\u0646\u062f \u0641\u0637\u0631 \u0627\u0644\u0635\u0627\u0626\u0645'],
+ ['The fasting person has a du\'a when he breaks his fast that is not turned away.','\u0644\u0644\u0635\u0627\u0626\u0645 \u0639\u0646\u062f \u0641\u0637\u0631\u0647 \u062f\u0639\u0648\u0629 \u0644\u0627 \u062a\u064f\u0631\u062f.'],
+ ['At-Tirmidhi','\u0627\u0644\u062a\u0631\u0645\u0630\u064a']],
+['\uD83D\uDD4B',['The day of Arafah','\u064a\u0648\u0645 \u0639\u0631\u0641\u0629'],
+ ['The best of du\'a is the du\'a of the day of Arafah.','\u062e\u064a\u0631 \u0627\u0644\u062f\u0639\u0627\u0621 \u062f\u0639\u0627\u0621 \u064a\u0648\u0645 \u0639\u0631\u0641\u0629.'],
+ ['At-Tirmidhi','\u0627\u0644\u062a\u0631\u0645\u0630\u064a']],
+['\u2B50',['Laylat al-Qadr','\u0644\u064a\u0644\u0629 \u0627\u0644\u0642\u062f\u0631'],
+ ['The du\'a taught for it: O Allah, You are Forgiving and You love forgiveness, so forgive me.','\u0627\u0644\u062f\u0639\u0627\u0621 \u0627\u0644\u0645\u0623\u062b\u0648\u0631 \u0641\u064a\u0647\u0627: \u0627\u0644\u0644\u0647\u0645 \u0625\u0646\u0643 \u0639\u0641\u0648 \u062a\u062d\u0628 \u0627\u0644\u0639\u0641\u0648 \u0641\u0627\u0639\u0641 \u0639\u0646\u064a.'],
+ ['At-Tirmidhi','\u0627\u0644\u062a\u0631\u0645\u0630\u064a']],
+['\uD83D\uDD4C',['The hour of answer on Friday','\u0633\u0627\u0639\u0629 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u064a\u0648\u0645 \u0627\u0644\u062c\u0645\u0639\u0629'],
+ ['In it there is an hour in which no Muslim asks Allah for something but He gives it to him.','\u0641\u064a\u0647\u0627 \u0633\u0627\u0639\u0629 \u0644\u0627 \u064a\u0648\u0627\u0641\u0642\u0647\u0627 \u0639\u0628\u062f \u0645\u0633\u0644\u0645 \u064a\u0633\u0623\u0644 \u0627\u0644\u0644\u0647 \u0634\u064a\u0626\u064b\u0627 \u0625\u0644\u0627 \u0623\u0639\u0637\u0627\u0647.'],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']],
+['\uD83E\uDD0D',['Three du\'as that are answered','\u062b\u0644\u0627\u062b \u062f\u0639\u0648\u0627\u062a \u0645\u0633\u062a\u062c\u0627\u0628\u0629'],
+ ['The du\'a of a parent for his child, the du\'a of a traveller, and the du\'a of the one who was wronged.','\u062f\u0639\u0648\u0629 \u0627\u0644\u0648\u0627\u0644\u062f \u0644\u0648\u0644\u062f\u0647\u060c \u0648\u062f\u0639\u0648\u0629 \u0627\u0644\u0645\u0633\u0627\u0641\u0631\u060c \u0648\u062f\u0639\u0648\u0629 \u0627\u0644\u0645\u0638\u0644\u0648\u0645.'],
+ ['Abu Dawud and At-Tirmidhi','\u0623\u0628\u0648 \u062f\u0627\u0648\u062f \u0648\u0627\u0644\u062a\u0631\u0645\u0630\u064a']]
+];
+reg('duatimes',{render(b){
+ b.innerHTML=DT.map((x,i)=>'<div class="card"><h3><span class="nn">'+nd(i+1)+'</span>'+esc(pick(x[1]))+'</h3><p>'+esc(pick(x[2]))+'</p><p class="src5" style="margin:8px 0 0">'+esc(pick(x[3]))+'</p></div>').join('')
+ +'<div class="card note5"><p style="margin:0">'+esc(tr('Du\'a is allowed at any time; these are times the Sunnah singles out. Ask a scholar about your case.','\u0627\u0644\u062f\u0639\u0627\u0621 \u0645\u0634\u0631\u0648\u0639 \u0641\u064a \u0643\u0644 \u0648\u0642\u062a\u060c \u0648\u0647\u0630\u0647 \u0623\u0648\u0642\u0627\u062a \u062e\u0635\u062a\u0647\u0627 \u0627\u0644\u0633\u0646\u0629. \u0648\u0627\u0631\u062c\u0639 \u0623\u0647\u0644 \u0627\u0644\u0639\u0644\u0645 \u0641\u064a \u062d\u0627\u0644\u062a\u0643.'))+'</p></div>'}});
+
 window.V5MORE=MORE;
 function cards(){return MORE.map(m=>'<a class="wcard" href="#/'+m[0]+'"><span class="go">'+(AR()?'←':'→')+'</span><div class="wi">'+m[1]+'</div><h3>'+pick(m[2])+'</h3><p>'+pick(m[3])+'</p></a>').join('')}
 reg('more',{render(b){b.innerHTML='<div class="wgrid">'+cards()+'</div>'}});
@@ -1470,7 +1503,8 @@ MORE.push(
 ['hifz','🎙️',['Quran Memorization','حفظ القرآن'],['Recite aloud; correct words appear as you say them.','اقرأ بصوت عالٍ؛ الكلمات الصحيحة تظهر أولًا بأول.']],
 ['salahtracker','✅',['Prayer Tracker','متتبع الصلوات'],['Log the five prayers and keep your streak.','سجّل الصلوات الخمس وحافظ على سلسلتك.']],
 ['monthly','📅',['Monthly Prayer Times','مواقيت الشهر'],['A full month timetable for your city.','جدول الشهر كاملًا لمدينتك.']],
-['seerah','📖',['Prophetic Biography','السيرة النبوية'],['A short timeline of his life, with sources.','خط زمني مختصر لحياته صلى الله عليه وسلم بمصادرها.']]
+['seerah','📖',['Prophetic Biography','السيرة النبوية'],['A short timeline of his life, with sources.','خط زمني مختصر لحياته صلى الله عليه وسلم بمصادرها.']],
+['duatimes','⏳',['When Du\'a Is Answered','أوقات إجابة الدعاء'],['Times and states from the Sunnah, with sources.','أوقات وأحوال من السنة بمصادرها.']]
 );
 const DN_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],DN_AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const dname=d=>AR()?DN_AR[d.getDay()]:DN_EN[d.getDay()];
