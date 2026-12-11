@@ -563,6 +563,9 @@ html body.night .gtabs button.on{background:#cfa94f}
 <div class="view" id="v-seerah"><section class="fade"><h2 data-en="Prophetic Biography" data-ar="السيرة النبوية">x</h2><p class="sub" data-en="A short timeline of the Prophet's life, with a source for each event." data-ar="خط زمني مختصر لحياة النبي صلى الله عليه وسلم مع مصدر لكل حدث.">x</p><div class="v5body"></div><p class="src" data-en="Dates follow the well-known biography (Ibn Hisham). Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="التواريخ حسب السيرة المشهورة (ابن هشام). النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
 <div class="view" id="v-duatimes"><section class="fade"><h2 data-en="When Du'a Is Answered" data-ar="أوقات إجابة الدعاء">x</h2><p class="sub" data-en="Times and states the Sunnah mentions as times when du'a is answered. Du'a is allowed at any time." data-ar="أوقات وأحوال وردت في السنة يُرجى فيها إجابة الدعاء. والدعاء مشروع في كل وقت.">x</p><div class="v5body"></div><p class="src" data-en="Texts are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
 <div class="view" id="v-rawatib"><section class="fade"><h2 data-en="The Regular Sunnah Prayers" data-ar="السنن الرواتب">x</h2><p class="sub" data-en="The twelve rak'ahs the Prophet (peace be upon him) kept around the five prayers, with a daily tracker." data-ar="اثنتا عشرة ركعة كان النبي صلى الله عليه وسلم يحافظ عليها حول الصلوات الخمس، مع متابعة يومية.">x</p><div class="v5body"></div><p class="src" data-en="Texts are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
+<div class="view" id="v-sunan"><section class="fade"><h2 data-en="Daily Sunnahs and Manners" data-ar="سنن وآداب اليوم">x</h2><p class="sub" data-en="Ten sunnahs from waking up to sleeping, with the words and the source for each." data-ar="عشر سنن من الاستيقاظ إلى النوم، مع الذكر والمصدر لكل واحدة.">x</p><div class="v5body"></div><p class="src" data-en="Texts are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
+<div class="view" id="v-tahajjud"><section class="fade"><h2 data-en="The Night Prayer" data-ar="قيام الليل">x</h2><p class="sub" data-en="Its virtue, its time, how many rak'ahs and how to pray it, with the source for each point." data-ar="فضله ووقته وعدد ركعاته وطريقة أدائه، مع المصدر لكل نقطة.">x</p><div class="v5body"></div><p class="src" data-en="Texts are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد، فيرجى التأكد من أهل العلم.">x</p></section></div>
+<div class="view" id="v-hajj"><section class="fade"><h2 data-en="Hajj Step by Step" data-ar="الحج خطوة بخطوة">x</h2><p class="sub" data-en="The rites from the 8th to the 13th of Dhul-Hijjah, in order, with the source for each." data-ar="مناسك الحج من الثامن إلى الثالث عشر من ذي الحجة بالترتيب، مع المصدر لكل خطوة.">x</p><div class="v5body"></div><p class="src" data-en="Religious texts here are collected by the site owner from the Quran and authentic Sunnah and are not yet reviewed by a scholar. Please verify with a qualified scholar." data-ar="النصوص الدينية هنا جمعها صاحب الموقع من القرآن والسنة الصحيحة ولم يراجعها شيخ بعد. يُرجى الرجوع إلى أهل العلم للتأكد.">x</p></section></div>
 </main>
 <footer>
 <div class="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
@@ -912,7 +915,7 @@ const HMON_EN=['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-U
 const HMON_AR=['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 const DOW_EN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],DOW_AR=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const HEV={'1-1':['Islamic New Year','رأس السنة الهجرية'],'1-9':["Tasu'a (fasting)",'تاسوعاء (صيام)'],'1-10':['Day of Ashura (fasting)','يوم عاشوراء (صيام)'],'3-12':["Prophet's Birthday",'المولد النبوي'],'7-27':["Isra' and Mi'raj",'الإسراء والمعراج'],'8-15':["Night of Mid-Sha'ban",'ليلة النصف من شعبان'],'9-1':['Ramadan begins','بداية رمضان'],'9-27':['Laylat al-Qadr (most likely)','ليلة القدر (الأرجح)'],'10-1':['Eid al-Fitr','عيد الفطر المبارك'],'12-9':['Day of Arafah','يوم عرفة'],'12-10':['Eid al-Adha','عيد الأضحى المبارك']};
-const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz','salahtracker','monthly','seerah','duatimes','rawatib'];
+const VIEWS=['home','quran','prayer','guides','stories','adhkar','calendar','tasbeeh','dua','qibla','zakat','quiz','library','about','more','listen','ruqyah','tajweed','ramadan','converter','ayah','fasting','afterprayer','situations','sahaba','nawawi','umrah','mosques','khatma','qa','names','duas','friday','wallpapers','babynames','hifz','salahtracker','monthly','seerah','duatimes','rawatib','sunan','tahajjud','hajj'];
 const arD=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
 
@@ -1468,6 +1471,120 @@ function rwDraw(b){
 }
 reg('rawatib',{render(b){rwDraw(b)}});
 
+/* ---- daily sunnahs ---- */
+const SUN=[
+[['When you wake up','\u0639\u0646\u062f \u0627\u0644\u0627\u0633\u062a\u064a\u0642\u0627\u0638'],
+ ['All praise is for Allah who gave us life after death, and to Him is the return.','\u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647 \u0627\u0644\u0630\u064a \u0623\u062d\u064a\u0627\u0646\u0627 \u0628\u0639\u062f\u0645\u0627 \u0623\u0645\u0627\u062a\u0646\u0627 \u0648\u0625\u0644\u064a\u0647 \u0627\u0644\u0646\u0634\u0648\u0631.'],
+ ['Al-Bukhari','\u0627\u0644\u0628\u062e\u0627\u0631\u064a']],
+[['Entering the toilet','\u0639\u0646\u062f \u062f\u062e\u0648\u0644 \u0627\u0644\u062e\u0644\u0627\u0621'],
+ ['O Allah, I seek refuge in You from male and female devils.','\u0627\u0644\u0644\u0647\u0645 \u0625\u0646\u064a \u0623\u0639\u0648\u0630 \u0628\u0643 \u0645\u0646 \u0627\u0644\u062e\u0628\u062b \u0648\u0627\u0644\u062e\u0628\u0627\u0626\u062b.'],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']],
+[['The siwak','\u0627\u0644\u0633\u0648\u0627\u0643'],
+ ['If it were not a hardship on my nation, I would have ordered them to use the siwak at every prayer.','\u0644\u0648\u0644\u0627 \u0623\u0646 \u0623\u0634\u0642 \u0639\u0644\u0649 \u0623\u0645\u062a\u064a \u0644\u0623\u0645\u0631\u062a\u0647\u0645 \u0628\u0627\u0644\u0633\u0648\u0627\u0643 \u0639\u0646\u062f \u0643\u0644 \u0635\u0644\u0627\u0629.'],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']],
+[['Leaving the house','\u0639\u0646\u062f \u0627\u0644\u062e\u0631\u0648\u062c \u0645\u0646 \u0627\u0644\u0628\u064a\u062a'],
+ ['In the name of Allah, I put my trust in Allah; there is no might nor power except with Allah.','\u0628\u0633\u0645 \u0627\u0644\u0644\u0647\u060c \u062a\u0648\u0643\u0644\u062a \u0639\u0644\u0649 \u0627\u0644\u0644\u0647\u060c \u0648\u0644\u0627 \u062d\u0648\u0644 \u0648\u0644\u0627 \u0642\u0648\u0629 \u0625\u0644\u0627 \u0628\u0627\u0644\u0644\u0647.'],
+ ['Abu Dawud and At-Tirmidhi','\u0623\u0628\u0648 \u062f\u0627\u0648\u062f \u0648\u0627\u0644\u062a\u0631\u0645\u0630\u064a']],
+[['Entering the mosque','\u0639\u0646\u062f \u062f\u062e\u0648\u0644 \u0627\u0644\u0645\u0633\u062c\u062f'],
+ ['O Allah, open for me the gates of Your mercy.','\u0627\u0644\u0644\u0647\u0645 \u0627\u0641\u062a\u062d \u0644\u064a \u0623\u0628\u0648\u0627\u0628 \u0631\u062d\u0645\u062a\u0643.'],
+ ['Muslim','\u0645\u0633\u0644\u0645']],
+[['Greeting people','\u0625\u0641\u0634\u0627\u0621 \u0627\u0644\u0633\u0644\u0627\u0645'],
+ ['Spread the greeting of peace among you.','\u0623\u0641\u0634\u0648\u0627 \u0627\u0644\u0633\u0644\u0627\u0645 \u0628\u064a\u0646\u0643\u0645.'],
+ ['Muslim','\u0645\u0633\u0644\u0645']],
+[['Before eating','\u0642\u0628\u0644 \u0627\u0644\u0637\u0639\u0627\u0645'],
+ ['Say the name of Allah, eat with your right hand, and eat from what is in front of you.','\u0633\u0645\u0650\u0651 \u0627\u0644\u0644\u0647\u060c \u0648\u0643\u0644 \u0628\u064a\u0645\u064a\u0646\u0643\u060c \u0648\u0643\u0644 \u0645\u0645\u0627 \u064a\u0644\u064a\u0643.'],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']],
+[['After eating','\u0628\u0639\u062f \u0627\u0644\u0637\u0639\u0627\u0645'],
+ ['All praise is for Allah who fed me this and provided it for me without any strength or power from me.','\u0627\u0644\u062d\u0645\u062f \u0644\u0644\u0647 \u0627\u0644\u0630\u064a \u0623\u0637\u0639\u0645\u0646\u064a \u0647\u0630\u0627 \u0648\u0631\u0632\u0642\u0646\u064a\u0647 \u0645\u0646 \u063a\u064a\u0631 \u062d\u0648\u0644 \u0645\u0646\u064a \u0648\u0644\u0627 \u0642\u0648\u0629.'],
+ ['Abu Dawud and At-Tirmidhi','\u0623\u0628\u0648 \u062f\u0627\u0648\u062f \u0648\u0627\u0644\u062a\u0631\u0645\u0630\u064a']],
+[['Entering the home','\u0639\u0646\u062f \u062f\u062e\u0648\u0644 \u0627\u0644\u0628\u064a\u062a'],
+ ['When a man enters his home and remembers Allah, Shaytan says: no place to stay and no dinner.','\u0625\u0630\u0627 \u062f\u062e\u0644 \u0627\u0644\u0631\u062c\u0644 \u0628\u064a\u062a\u0647 \u0641\u0630\u0643\u0631 \u0627\u0644\u0644\u0647 \u0639\u0646\u062f \u062f\u062e\u0648\u0644\u0647 \u0642\u0627\u0644 \u0627\u0644\u0634\u064a\u0637\u0627\u0646: \u0644\u0627 \u0645\u0628\u064a\u062a \u0648\u0644\u0627 \u0639\u0634\u0627\u0621.'],
+ ['Muslim','\u0645\u0633\u0644\u0645']],
+[['Before sleeping','\u0642\u0628\u0644 \u0627\u0644\u0646\u0648\u0645'],
+ ['In Your name, O Allah, I die and I live.','\u0628\u0627\u0633\u0645\u0643 \u0627\u0644\u0644\u0647\u0645 \u0623\u0645\u0648\u062a \u0648\u0623\u062d\u064a\u0627.'],
+ ['Al-Bukhari','\u0627\u0644\u0628\u062e\u0627\u0631\u064a']]
+];
+reg('sunan',{render(b){
+ b.innerHTML=SUN.map((x,i)=>'<div class="card"><h3><span class="nn">'+nd(i+1)+'</span>'+esc(pick(x[0]))+'</h3><p style="font-size:15px;line-height:2">'+esc(pick(x[1]))+'</p><p class="src5" style="margin:8px 0 0">'+esc(pick(x[2]))+'</p></div>').join('')
+ +'<div class="card note5"><p style="margin:0">'+esc(tr('These are sunnahs: there is reward in doing them, and no sin in leaving them. Ask a scholar about your case.','\u0647\u0630\u0647 \u0633\u0646\u0646\u060c \u0641\u064a \u0641\u0639\u0644\u0647\u0627 \u0623\u062c\u0631\u060c \u0648\u0644\u0627 \u0625\u062b\u0645 \u0641\u064a \u062a\u0631\u0643\u0647\u0627. \u0648\u0627\u0631\u062c\u0639 \u0623\u0647\u0644 \u0627\u0644\u0639\u0644\u0645 \u0641\u064a \u062d\u0627\u0644\u062a\u0643.'))+'</p></div>'}});
+
+/* ---- night prayer ---- */
+const THJ=[
+[['Its virtue','\u0641\u0636\u0644\u0647'],
+ ['The best prayer after the obligatory ones is the night prayer.','\u0623\u0641\u0636\u0644 \u0627\u0644\u0635\u0644\u0627\u0629 \u0628\u0639\u062f \u0627\u0644\u0645\u0641\u0631\u0648\u0636\u0629 \u0635\u0644\u0627\u0629 \u0627\u0644\u0644\u064a\u0644.'],
+ ['Muslim','\u0645\u0633\u0644\u0645']],
+[['Its time','\u0648\u0642\u062a\u0647'],
+ ['From after the Isha prayer until Fajr, and the last third of the night is the most virtuous part.','\u0645\u0646 \u0628\u0639\u062f \u0635\u0644\u0627\u0629 \u0627\u0644\u0639\u0634\u0627\u0621 \u0625\u0644\u0649 \u0627\u0644\u0641\u062c\u0631\u060c \u0648\u0623\u0641\u0636\u0644\u0647 \u0627\u0644\u062b\u0644\u062b \u0627\u0644\u0623\u062e\u064a\u0631 \u0645\u0646 \u0627\u0644\u0644\u064a\u0644.'],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']],
+[['How many rak\'ahs','\u0639\u062f\u062f \u0627\u0644\u0631\u0643\u0639\u0627\u062a'],
+ ['The Prophet (peace be upon him) used to pray eleven or thirteen rak\'ahs at night, including the witr.','\u0643\u0627\u0646 \u0627\u0644\u0646\u0628\u064a \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645 \u064a\u0635\u0644\u064a \u0645\u0646 \u0627\u0644\u0644\u064a\u0644 \u0625\u062d\u062f\u0649 \u0639\u0634\u0631\u0629 \u0631\u0643\u0639\u0629 \u0623\u0648 \u062b\u0644\u0627\u062b \u0639\u0634\u0631\u0629\u060c \u0645\u0646\u0647\u0627 \u0627\u0644\u0648\u062a\u0631.'],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']],
+[['How to pray it','\u0643\u064a\u0641 \u062a\u0635\u0644\u064a\u0647\u0627'],
+ ['Two rak\'ahs at a time, then finish with the witr.','\u0635\u0644\u0627\u0629 \u0627\u0644\u0644\u064a\u0644 \u0645\u062b\u0646\u0649 \u0645\u062b\u0646\u0649\u060c \u062b\u0645 \u062a\u062e\u062a\u0645 \u0628\u0627\u0644\u0648\u062a\u0631.'],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']],
+[['The witr','\u0627\u0644\u0648\u062a\u0631'],
+ ['Make the witr the last of your night prayer, and the least of it is one rak\'ah.','\u0627\u062c\u0639\u0644\u0648\u0627 \u0622\u062e\u0631 \u0635\u0644\u0627\u062a\u0643\u0645 \u0628\u0627\u0644\u0644\u064a\u0644 \u0648\u062a\u0631\u064b\u0627\u060c \u0648\u0623\u0642\u0644\u0647 \u0631\u0643\u0639\u0629.'],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']],
+[['A gentle start','\u0627\u0628\u062f\u0623 \u0628\u062e\u0641\u0629'],
+ ['He opened his night prayer with two light rak\'ahs, so start with what you can keep doing.','\u0643\u0627\u0646 \u064a\u0641\u062a\u062a\u062d \u0635\u0644\u0627\u062a\u0647 \u0628\u0627\u0644\u0644\u064a\u0644 \u0628\u0631\u0643\u0639\u062a\u064a\u0646 \u062e\u0641\u064a\u0641\u062a\u064a\u0646\u060c \u0641\u0627\u0628\u062f\u0623 \u0628\u0645\u0627 \u062a\u0633\u062a\u0637\u064a\u0639 \u0627\u0644\u0645\u062f\u0627\u0648\u0645\u0629 \u0639\u0644\u064a\u0647.'.replace('\u0641\u0641','\u0641')],
+ ['Muslim','\u0645\u0633\u0644\u0645']],
+[['If sleep overcomes you','\u0625\u0630\u0627 \u063a\u0644\u0628\u0643 \u0627\u0644\u0646\u0648\u0645'],
+ ['If one of you becomes drowsy while praying, let him lie down until the sleep leaves him.','\u0625\u0630\u0627 \u0646\u0639\u0633 \u0623\u062d\u062f\u0643\u0645 \u0648\u0647\u0648 \u064a\u0635\u0644\u064a \u0641\u0644\u064a\u0631\u0642\u062f \u062d\u062a\u0649 \u064a\u0630\u0647\u0628 \u0639\u0646\u0647 \u0627\u0644\u0646\u0648\u0645.'.replace('\u062d\u062d','\u062d')],
+ ['Al-Bukhari and Muslim','\u0627\u0644\u0628\u062e\u0627\u0631\u064a \u0648\u0645\u0633\u0644\u0645']]
+];
+reg('tahajjud',{render(b){
+ b.innerHTML=THJ.map((x,i)=>'<div class="card"><h3><span class="nn">'+nd(i+1)+'</span>'+esc(pick(x[0]))+'</h3><p style="font-size:15px;line-height:2">'+esc(pick(x[1]))+'</p><p class="src5" style="margin:8px 0 0">'+esc(pick(x[2]))+'</p></div>').join('')
+ +'<div class="card note5"><p style="margin:0">'+esc(tr('The night prayer is a sunnah, not an obligation. Start with two rak\'ahs you can keep every night. Ask a scholar about your case.','\u0642\u064a\u0627\u0645 \u0627\u0644\u0644\u064a\u0644 \u0633\u0646\u0629 \u0648\u0644\u064a\u0633 \u0641\u0631\u0636\u064b\u0627\u060c \u0648\u0627\u0628\u062f\u0623 \u0628\u0631\u0643\u0639\u062a\u064a\u0646 \u062a\u0633\u062a\u0637\u064a\u0639 \u0627\u0644\u0645\u062f\u0627\u0648\u0645\u0629 \u0639\u0644\u064a\u0647\u0645\u0627 \u0643\u0644 \u0644\u064a\u0644\u0629. \u0648\u0627\u0631\u062c\u0639 \u0623\u0647\u0644 \u0627\u0644\u0639\u0644\u0645 \u0641\u064a \u062d\u0627\u0644\u062a\u0643.'))+'</p></div>'}});
+
+/* ---- hajj ---- */
+const HAJJ=[
+{t:['When Hajj is due','متى يجب الحج'],
+ e:'Hajj is one of the five pillars of Islam. It is due once in a lifetime from every adult Muslim who is able: healthy enough for the journey, with money for the trip and for the family he leaves behind, and with a safe road.',
+ a:'الحج ركن من أركان الإسلام، يجب مرة واحدة في العمر على كل مسلم بالغ قادر: قادر بدنه، وعنده ما يكفي لمؤونة السفر ولمن يتركه من أهله، ويأمن الطريق.',
+ d:[{a:'وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا',en:'And Hajj to the House is a duty owed to Allah by those who are able to make the journey. (Quran 3:97)',s:'Q'}]},
+{t:['1. Ihram and the talbiyah','١. الإحرام والتلبية'],
+ e:'At the miqat take a bath, wear ihram (men: two unsewn white cloths, one at the waist and one over the shoulders; women: ordinary modest clothes), then intend Hajj. Keep saying the talbiyah until you stone Jamrat al-Aqabah on the 10th.',
+ a:'عند الميقات اغتسل والبس الإحرام: للرجل إزار ورداء أبيضان غير مخيطين، وللمرأة ثيابها الساترة العادية، ثم انوِ الحج. واستمر في التلبية حتى ترمي جمرة العقبة يوم العاشر.',
+ d:[{a:'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',en:'Here I am, O Allah, here I am. Here I am, You have no partner, here I am. Truly all praise, grace and dominion belong to You. You have no partner.',s:'B,M'}]},
+{t:['2. The 8th, the day of Tarwiyah: Mina','٢. اليوم الثامن (التروية): منى'],
+ e:'On 8 Dhul-Hijjah go to Mina and pray Dhuhr, Asr, Maghrib, Isha and the Fajr of the 9th there. The four-rak\'ah prayers are shortened to two, each at its own time.',
+ a:'يوم الثامن من ذي الحجة اذهب إلى منى وصلِّ فيها الظهر والعصر والمغرب والعشاء وفجر اليوم التاسع. تُقصر الصلوات الرباعية إلى ركعتين، كل صلاة في وقتها.',
+ d:[]},
+{t:['3. The 9th: the day of Arafah','٣. اليوم التاسع: عرفة'],
+ e:'The greatest day of Hajj. Stay at Arafah from after Dhuhr until sunset, combining Dhuhr and Asr, and spend the time in dua and remembrance.',
+ a:'أعظم أيام الحج. قف بعرفة من بعد الظهر إلى غروب الشمس، واجمع بين الظهر والعصر، واجعل وقتك في الدعاء والذكر.',
+ d:[{a:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',en:'The best of dua is the dua of the day of Arafah: There is no god but Allah alone, with no partner. His is the dominion and His is the praise, and He is able to do all things.',s:'T'},{a:'الحج عرفة',en:'The Prophet (peace be upon him) said: Hajj is Arafah.',s:'T,D'}]},
+{t:['4. The night of Muzdalifah','٤. ليلة مزدلفة'],
+ e:'After sunset move to Muzdalifah. Pray Maghrib and Isha together when you arrive, then rest. Pray Fajr there and make dua, and collect seven pebbles for the next day, and more for the days after.',
+ a:'بعد الغروب اذهب إلى مزدلفة، وصلِّ المغرب والعشاء جمعًا حين تصل، ثم استرح. وصلِّ الفجر هناك وادعُ الله، واجمع سبع حصيات ليوم النحر وأكثر لأيام التشريق.',
+ d:[]},
+{t:['5. The 10th: stoning Jamrat al-Aqabah','٥. يوم النحر: رمي جمرة العقبة'],
+ e:'On the 10th stone the large jamrah (al-Aqabah) with seven pebbles, one after another, saying Allahu akbar with each. Do not stone the other two jamarat on this day.',
+ a:'يوم العاشر ارمِ جمرة العقبة بسبع حصيات، واحدة بعد الأخرى، وتقول مع كل حصاة: الله أكبر. ولا ترمِ الجمرتين الأخريين في هذا اليوم.',
+ d:[{a:'اللَّهُ أَكْبَرُ',en:'Say Allahu akbar with each of the seven pebbles.',s:'B'}]},
+{t:['6. The sacrifice and shaving','٦. الهدي والحلق أو التقصير'],
+ e:'Offer the sacrifice (hady) if you are able, then shave your head or trim your hair (women cut a fingertip\'s length). After this you come out of ihram and wear your normal clothes.',
+ a:'اذبح الهدي إن كنت قادرًا، ثم احلق رأسك أو قصّر، والمرأة تقص قدر أنملة. وبذلك تتحلل من الإحرام وتلبس ثيابك العادية.',
+ d:[]},
+{t:['7. Tawaf al-ifadah and sa\'i','٧. طواف الإفاضة والسعي'],
+ e:'Go to Makkah and perform tawaf al-ifadah: seven rounds with the Kaaba on your left, then sa\'i between Safa and Marwa, seven laps. This is a pillar of Hajj, and if you delay it to the following days it is still valid.',
+ a:'اذهب إلى مكة وطف طواف الإفاضة سبعة أشواط والكعبة عن يسارك، ثم اسعَ بين الصفا والمروة سبعة أشواط. وهو ركن من أركان الحج، وإن أخّرته إلى الأيام التالية صحّ.',
+ d:[]},
+{t:['8. The days of Tashreeq: the three jamarat','٨. أيام التشريق: الجمرات الثلاث'],
+ e:'On the 11th, 12th and 13th, after Dhuhr each day, stone the three jamarat: the small, then the middle, then al-Aqabah, seven pebbles each with takbir. If you are in a hurry you may leave on the 12th after stoning.',
+ a:'في الحادي عشر والثاني عشر والثالث عشر، بعد الزوال كل يوم، ارمِ الجمرات الثلاث: الصغرى ثم الوسطى ثم العقبة، سبع حصيات لكل جمرة مع التكبير. ومن تعجّل يجوز له الخروج يوم الثاني عشر بعد الرمي.',
+ d:[{a:'وَاذْكُرُوا اللَّهَ فِي أَيَّامٍ مَعْدُودَاتٍ ۚ فَمَن تَعَجَّلَ فِي يَوْمَيْنِ فَلَا إِثْمَ عَلَيْهِ وَمَن تَأَخَّرَ فَلَا إِثْمَ عَلَيْهِ ۚ لِمَنِ اتَّقَىٰ',en:'Remember Allah during the appointed days. Whoever hastens to leave in two days, there is no sin on him, and whoever stays on, there is no sin on him, for whoever fears Allah. (Quran 2:203)',s:'Q'}]},
+{t:['9. The farewell tawaf','٩. طواف الوداع'],
+ e:'Before you leave Makkah, perform a farewell tawaf of seven rounds. The Prophet (peace be upon him) told people not to leave until the last thing they do is the House.',
+ a:'قبل مغادرتك مكة طف طواف الوداع سبعة أشواط. وأمر النبي صلى الله عليه وسلم ألا ينفر أحد حتى يكون آخر عهده بالبيت.',
+ d:[{a:'لَا يَنْفِرَنَّ أَحَدٌ حَتَّى يَكُونَ آخِرُ عَهْدِهِ بِالْبَيْتِ',en:'None of you should leave until the last thing he does is the House, the Kaaba.',s:'B,M'}]}
+];
+const HAJJ_NOTE=['The rites are shown in their well-known order. Some details differ between the schools of thought and with the schedule of your group. Follow your official Hajj guide and ask a scholar about your case.','المناسك مذكورة بترتيبها المعروف، وبعض التفاصيل تختلف بين المذاهب وبحسب جدول حملتك. اتبع مرشد الحج الرسمي واسأل أهل العلم عن حالتك.'];
+const HAJJ_TAIL=['A simple summary for learning the order of the rites, not a substitute for a scholar or an official guide.','ملخص مبسط لمعرفة ترتيب المناسك، وليس بديلًا عن أهل العلم أو المرشد الرسمي.'];
+reg('hajj',{render(b){b.innerHTML=HAJJ.map(s=>'<div class="card sec5"><h3>'+esc(pick(s.t))+'</h3><p>'+esc(tr(s.e,s.a))+'</p>'+s.d.map(duaCard).join('')+'</div>').join('')
+ +'<div class="card note5 sec5"><h3>'+tr('Pillars and details','الأركان والتفاصيل')+'</h3><p>'+esc(pick(HAJJ_NOTE))+'</p></div><p class="src5">'+esc(pick(HAJJ_TAIL))+'</p>'}});
+
+
 window.V5MORE=MORE;
 function cards(){return MORE.map(m=>'<a class="wcard" href="#/'+m[0]+'"><span class="go">'+(AR()?'←':'→')+'</span><div class="wi">'+m[1]+'</div><h3>'+pick(m[2])+'</h3><p>'+pick(m[3])+'</p></a>').join('')}
 reg('more',{render(b){b.innerHTML='<div class="wgrid">'+cards()+'</div>'}});
@@ -1551,7 +1668,10 @@ MORE.push(
 ['monthly','📅',['Monthly Prayer Times','مواقيت الشهر'],['A full month timetable for your city.','جدول الشهر كاملًا لمدينتك.']],
 ['seerah','📖',['Prophetic Biography','السيرة النبوية'],['A short timeline of his life, with sources.','خط زمني مختصر لحياته صلى الله عليه وسلم بمصادرها.']],
 ['duatimes','⏳',['When Du\'a Is Answered','أوقات إجابة الدعاء'],['Times and states from the Sunnah, with sources.','أوقات وأحوال من السنة بمصادرها.']],
-['rawatib','🕌',['The Regular Sunnah Prayers','السنن الرواتب'],['The twelve rak\'ahs and a daily tracker.','الاثنتا عشرة ركعة مع متابعة يومية.']]
+['rawatib','🕌',['The Regular Sunnah Prayers','السنن الرواتب'],['The twelve rak\'ahs and a daily tracker.','الاثنتا عشرة ركعة مع متابعة يومية.']],
+['sunan','🌅',['Daily Sunnahs and Manners','سنن وآداب اليوم'],['Ten sunnahs from morning to night, with sources.','عشر سنن من الصباح إلى الليل بمصادرها.']],
+['tahajjud','🌙',['The Night Prayer','قيام الليل'],['Virtue, time, rak\'ahs and how to pray it, with sources.','فضله ووقته وعدد ركعاته وطريقة أدائه بمصادره.']],
+['hajj','🕋',['Hajj Step by Step','الحج خطوة بخطوة'],['The rites in order, day by day.','المناسك بالترتيب يومًا بيوم.']]
 );
 const DN_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],DN_AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const dname=d=>AR()?DN_AR[d.getDay()]:DN_EN[d.getDay()];
